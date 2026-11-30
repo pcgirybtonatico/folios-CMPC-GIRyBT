@@ -131,11 +131,10 @@
           <label for="solicitante">Solicitante</label>
           <select id="solicitante" required>
             <option value="">Selecciona tu nombre...</option>
-            <option value="Omar Acosta">Omar Acosta</option>
-            <option value="Compañero 2">Compañero 2</option>
-            <option value="Compañero 3">Compañero 3</option>
-            <option value="Compañero 4">Compañero 4</option>
-            <option value="Compañero 5">Compañero 5</option>
+            <option value="Angel Rogel - Gestor de Riesgos">Angel Rogel - Gestor de Riesgos</option>
+            <option value="Reina Garcia - Auxiliar de Partes de Novedades">Reina Garcia - Auxiliar de Partes de Novedades</option>
+            <option value="Enrique Lopez - Auxiliar Administrativo">Enrique Lopez - Auxiliar Administrativo</option>
+            <option value="Omar Acosta - Auxiliar en Sistemas y Digitalización">Omar Acosta - Auxiliar en Sistemas y Digitalización</option>
           </select>
 
           <label for="asunto">Asunto / Descripción del oficio</label>
@@ -330,7 +329,7 @@
 
     function escapeHtml(s) {
       return String(s ?? '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
       }[m]));
     }
 
