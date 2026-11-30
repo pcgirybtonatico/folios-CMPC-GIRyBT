@@ -182,12 +182,11 @@
   </div>
 
   <script>
-    const API_URL = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwZWGwpu812uvMJekeaa8CH42TxgQYOxSfzRR5RxLeqcgvsokjH_j7wMIvf3pv1maui/exec';
 
     let historialCache = [];
 
     async function apiCall(payload) {
-      // Usamos text/plain para evitar preflight CORS estricto de Apps Script
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -331,7 +330,7 @@
 
     function escapeHtml(s) {
       return String(s ?? '').replace(/[&<>"']/g, m => ({
-        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
 
