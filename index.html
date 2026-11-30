@@ -132,4 +132,214 @@
           <select id="solicitante" required>
             <option value="">Selecciona tu nombre...</option>
             <option value="Angel Rogel - Gestor de Riesgos">Angel Rogel - Gestor de Riesgos</option>
-            <option value
+            <option value="Reina Garcia - Auxiliar de Partes de Novedades">Reina Garcia - Auxiliar de Partes de Novedades</option>
+            <option value="Enrique Lopez - Auxiliar Administrativo">Enrique Lopez - Auxiliar Administrativo</option>
+            <option value="Omar Acosta - Auxiliar en Sistemas y Digitalización">Omar Acosta - Auxiliar en Sistemas y Digitalización</option>
+          </select>
+
+          <label for="asunto">Asunto / Descripción del oficio</label>
+          <textarea id="asunto" placeholder="Ej. Opinión técnica de riesgo, oficio de respuesta, etc." required></textarea>
+
+          <label for="destinatario">Destinatario (opcional)</label>
+          <input type="text" id="destinatario" placeholder="Ej. Dirección, área o dependencia" />
+
+          <button type="submit" class="btn-primary" id="btnGenerar">Generar Folio</button>
+          <div class="msg-error" id="formError"></div>
+        </form>
+
+        <div class="result-box" id="resultBox">
+          <div>Folio asignado:</div>
+          <div class="result-folio" id="resultFolio"></div>
+          <button type="button" class="btn-sm" id="btnCopiarResultado">Copiar folio</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Historial de folios</h2>
+        <div class="toolbar">
+          <input type="search" id="buscador" placeholder="Buscar por folio, asunto, solicitante o destinatario..." />
+          <button type="button" class="btn-sm" id="btnRefrescar">Actualizar</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Folio</th>
+                <th>Solicitante</th>
+                <th>Asunto</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaBody">
+              <tr><td colspan="5">Cargando registros...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwZWGwpu812uvMJekeaa8CH42TxgQYOxSfzRR5RxLeqcgvsokjH_j7wMIvf3pv1maui/exec';
+
+    let historialCache = [];
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      return JSON.parse(text);
+    }
+
+    async function cargarHistorial() {
+      const tbody = document.getElementById('tablaBody');
+      try {
+        const res = await fetch(`${API_URL}?action=listar&t=${Date.now()}`);
+        const text = await res.text();
+        const data = JSON.parse(text);
+        if (!data.ok) throw new Error(data.error || 'Error al cargar');
+
+        document.getElementById('nextPreview').textContent = `Siguiente: ${data.siguientePreview}`;
+        historialCache = data.historial || [];
+        renderTabla(historialCache);
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:#b91c1c;">No se pudo conectar con la hoja: ${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    function renderTabla(lista) {
+      const tbody = document.getElementById('tablaBody');
+      if (!lista.length) {
+        tbody.innerHTML = '<tr><td colspan="5">Sin registros que coincidan.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = lista.map(item => {
+        const cancelado = String(item.estado || '').toLowerCase().startsWith('cancelado');
+        const badge = cancelado
+          ? `<span class="status-cancel">${escapeHtml(item.estado)}</span>`
+          : `<span class="status-ok">${escapeHtml(item.estado || 'Activo')}</span>`;
+
+        const btnCancelar = cancelado
+          ? ''
+          : `<button type="button" class="btn-sm btn-cancel" onclick="cancelarFolio('${escapeJs(item.folio)}')">Cancelar</button>`;
+
+        return `
+          <tr>
+            <td class="folio-pill">
+              ${escapeHtml(item.folio)}<br>
+              <button type="button" class="btn-sm" onclick="copiarTexto('${escapeJs(item.folio)}')">Copiar</button>
+            </td>
+            <td>
+              <strong>${escapeHtml(item.solicitante)}</strong><br>
+              <small style="color:#64748b;">${escapeHtml(item.fecha)}</small>
+            </td>
+            <td>
+              ${escapeHtml(item.asunto)}
+              ${item.destinatario ? `<br><small style="color:#64748b;">Para: ${escapeHtml(item.destinatario)}</small>` : ''}
+            </td>
+            <td>${badge}</td>
+            <td>${btnCancelar}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('folioForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnGenerar');
+      const errBox = document.getElementById('formError');
+      errBox.textContent = '';
+
+      const solicitante = document.getElementById('solicitante').value.trim();
+      const asunto = document.getElementById('asunto').value.trim();
+      const destinatario = document.getElementById('destinatario').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'Asignando...';
+
+      try {
+        const res = await apiPost({
+          action: 'generar',
+          solicitante,
+          asunto,
+          destinatario
+        });
+        if (!res.ok) throw new Error(res.error || 'No se pudo generar el folio');
+
+        const box = document.getElementById('resultBox');
+        document.getElementById('resultFolio').textContent = res.folio;
+        box.style.display = 'block';
+
+        document.getElementById('asunto').value = '';
+        document.getElementById('destinatario').value = '';
+        await cargarHistorial();
+      } catch (err) {
+        errBox.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Generar Folio';
+      }
+    });
+
+    async function cancelarFolio(folio) {
+      const motivo = prompt(`Motivo para cancelar el folio ${folio}:`);
+      if (motivo === null) return;
+      try {
+        const res = await apiPost({
+          action: 'cancelar',
+          folio,
+          motivo: motivo.trim() || 'Error de captura'
+        });
+        if (!res.ok) throw new Error(res.error || 'Error al cancelar');
+        await cargarHistorial();
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+
+    document.getElementById('buscador').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      if (!q) return renderTabla(historialCache);
+      const filtrados = historialCache.filter(r =>
+        String(r.folio).toLowerCase().includes(q) ||
+        String(r.solicitante).toLowerCase().includes(q) ||
+        String(r.asunto).toLowerCase().includes(q) ||
+        String(r.destinatario).toLowerCase().includes(q)
+      );
+      renderTabla(filtrados);
+    });
+
+    document.getElementById('btnRefrescar').addEventListener('click', cargarHistorial);
+    document.getElementById('btnCopiarResultado').addEventListener('click', () => {
+      const txt = document.getElementById('resultFolio').textContent;
+      copiarTexto(txt);
+    });
+
+    function copiarTexto(texto) {
+      if (!texto) return;
+      navigator.clipboard?.writeText(texto).then(() => {
+        alert(`Copiado: ${texto}`);
+      }).catch(() => {
+        prompt('Copia el folio:', texto);
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function escapeJs(s) {
+      return String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    cargarHistorial();
+  </script>
+</body>
+</html>
