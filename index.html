@@ -6,161 +6,509 @@
   <title>Folios CMPC-GIRyBT | Tonatico</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --primary: #c2410c;
-      --primary-hover: #9a3412;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #526071;
+      --line: #dbe3ec;
+      --accent: #c2410c;
+      --accent-dark: #9a3412;
+      --accent-soft: #fff7ed;
       --ok-bg: #dcfce7;
-      --ok-text: #166534;
+      --ok-ink: #166534;
       --cancel-bg: #fee2e2;
-      --cancel-text: #991b1b;
+      --cancel-ink: #991b1b;
+      --shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.14);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 980px; margin: 0 auto; }
-    header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 6px solid var(--primary);
-      border-radius: 10px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-    header h1 { font-size: 1.25rem; }
-    header p { font-size: 0.88rem; color: var(--muted); }
-    .badge-next {
-      background: #fff7ed;
-      border: 1px solid #fdba74;
-      color: var(--primary);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 780px) {
-      .grid { grid-template-columns: 360px 1fr; align-items: start; }
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+
+    body {
+      background:
+        radial-gradient(circle at top right, rgba(194, 65, 12, 0.08), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
       padding: 18px;
     }
-    .card h2 { font-size: 1.05rem; margin-bottom: 12px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; margin-top: 10px; }
-    label:first-of-type { margin-top: 0; }
-    input, select, textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-size: 0.92rem;
-      background: #fff;
-      color: var(--text);
+
+    .app-shell {
+      max-width: 1080px;
+      margin: 0 auto;
     }
-    textarea { min-height: 82px; resize: vertical; }
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 7px;
-      padding: 10px 14px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: 0.15s;
+
+    /* Encabezado institucional con ambos logotipos */
+    .hero {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 18px;
     }
-    .btn-primary {
-      width: 100%;
-      margin-top: 14px;
-      background: var(--primary);
-      color: #fff;
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-sm { padding: 5px 9px; font-size: 0.78rem; background: #f1f5f9; color: var(--text); }
-    .btn-sm:hover { background: #e2e8f0; }
-    .btn-cancel { background: var(--cancel-bg); color: var(--cancel-text); }
-    .result-box {
-      margin-top: 14px;
-      padding: 12px;
+
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #090d16;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .logo-banner {
+      height: 46px;
+      max-width: 310px;
+      width: auto;
+      object-fit: contain;
       border-radius: 8px;
+      background: #090d16;
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-titles h1 {
+      font-size: 1.32rem;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .hero-titles p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .next-folio-box {
+      background: rgba(255, 247, 237, 0.96);
+      color: var(--accent-dark);
+      border: 1px solid #fdba74;
+      border-radius: 12px;
+      padding: 10px 16px;
+      text-align: right;
+    }
+
+    .next-folio-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .next-folio-value {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Tarjetas de métricas rápidas */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+      .logo-banner {
+        max-width: 220px;
+        height: 38px;
+      }
+      .next-folio-box {
+        width: 100%;
+        text-align: left;
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 16px;
+      box-shadow: 0 4px 14px -10px rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .stat-num.accent {
+      color: var(--accent);
+    }
+
+    /* Distribución principal */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 840px) {
+      .main-grid {
+        grid-template-columns: 375px 1fr;
+        align-items: start;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-header h2 {
+      font-size: 1.06rem;
+      font-weight: 700;
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    select, textarea, input[type="text"], input[type="search"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #f8fafc;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+
+    select:focus, textarea:focus, input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s, background-color 0.15s, opacity 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -6px rgba(194, 65, 12, 0.55);
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--accent-dark);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-chip {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-chip:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-cancel {
+      background: var(--cancel-bg);
+      color: var(--cancel-ink);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-cancel:hover {
+      background: #fecaca;
+    }
+
+    .error-text {
+      color: #b91c1c;
+      font-size: 0.84rem;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    .folio-card-alert {
+      margin-top: 15px;
+      padding: 14px;
+      border-radius: 11px;
       background: #f0fdf4;
       border: 1px solid #86efac;
       display: none;
     }
-    .result-folio { font-size: 1.15rem; font-weight: 800; color: #14532d; margin-bottom: 6px; }
-    .toolbar {
+
+    .folio-card-alert .caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #15803d;
+    }
+
+    .folio-card-alert .assigned-number {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #14532d;
+      margin: 4px 0 8px;
+    }
+
+    .search-bar {
       display: flex;
       gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
-    .toolbar input { flex: 1; min-width: 180px; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-    th { background: #f8fafc; font-weight: 700; color: var(--muted); }
-    .folio-pill { font-weight: 700; white-space: nowrap; }
-    .status-ok { background: var(--ok-bg); color: var(--ok-text); padding: 2px 7px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
-    .status-cancel { background: var(--cancel-bg); color: var(--cancel-text); padding: 2px 7px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
-    .msg-error { color: #b91c1c; font-size: 0.84rem; margin-top: 8px; }
+
+    .search-bar input {
+      flex: 1;
+    }
+
+    .table-box {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #fafcff;
+    }
+
+    .folio-code {
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .meta-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 3px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .pill-active {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .pill-cancel {
+      background: var(--cancel-bg);
+      color: var(--cancel-ink);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 18px;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Asignación de Folios — CMPC-GIRyBT</h1>
-        <p>Coordinación Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos · Tonatico</p>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand-logos">
+          <!-- Sube ambas imágenes a la raíz del repo con estos nombres: emblema-tonatico.png y logo-gobierno-tonatico.png -->
+          <img src="emblema-tonatico.png" alt="Emblema Tonatico" class="logo-emblem" />
+          <img src="logo-gobierno-tonatico.png" alt="Tonatico Gobierno en Movimiento 2025-2027" class="logo-banner" />
+          <div class="hero-titles">
+            <h1>Control de Folios — CMPC-GIRyBT</h1>
+            <p>Coordinación Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos · Tonatico</p>
+          </div>
+        </div>
+
+        <div class="next-folio-box">
+          <span class="next-folio-label">Próximo disponible</span>
+          <span class="next-folio-value" id="nextPreview">Cargando...</span>
+        </div>
       </div>
-      <div class="badge-next" id="nextPreview">Siguiente: cargando...</div>
     </header>
 
-    <div class="grid">
-      <section class="card">
-        <h2>Solicitar nuevo folio</h2>
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-label">Folios registrados</span>
+        <span class="stat-num" id="statTotal">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Folios activos</span>
+        <span class="stat-num accent" id="statActivos">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Cancelados</span>
+        <span class="stat-num" id="statCancelados">—</span>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Solicitar nuevo folio</h2>
+        </div>
+
         <form id="folioForm">
-          <label for="solicitante">Solicitante</label>
-          <select id="solicitante" required>
-            <option value="">Selecciona tu nombre...</option>
-            <option value="Angel Rogel - Gestor de Riesgos">Angel Rogel - Gestor de Riesgos</option>
-            <option value="Reina Garcia - Auxiliar de Partes de Novedades">Reina Garcia - Auxiliar de Partes de Novedades</option>
-            <option value="Enrique Lopez - Auxiliar Administrativo">Enrique Lopez - Auxiliar Administrativo</option>
-            <option value="Omar Acosta - Auxiliar en Sistemas y Digitalización">Omar Acosta - Auxiliar en Sistemas y Digitalización</option>
-          </select>
+          <div class="field-group">
+            <label for="solicitante">Solicitante</label>
+            <select id="solicitante" required>
+              <option value="">Selecciona tu nombre...</option>
+              <option value="Angel Rogel - Gestor de Riesgos">Angel Rogel - Gestor de Riesgos</option>
+              <option value="Reina Garcia - Auxiliar de Partes de Novedades">Reina Garcia - Auxiliar de Partes de Novedades</option>
+              <option value="Enrique Lopez - Auxiliar Administrativo">Enrique Lopez - Auxiliar Administrativo</option>
+              <option value="Omar Acosta - Auxiliar en Sistemas y Digitalización">Omar Acosta - Auxiliar en Sistemas y Digitalización</option>
+            </select>
+          </div>
 
-          <label for="asunto">Asunto / Descripción del oficio</label>
-          <textarea id="asunto" placeholder="Ej. Opinión técnica de riesgo, oficio de respuesta, etc." required></textarea>
+          <div class="field-group">
+            <label for="asunto">Asunto / Descripción del oficio</label>
+            <textarea id="asunto" placeholder="Ej. Opinión técnica de riesgo, atención a oficio, etc." required></textarea>
+          </div>
 
-          <label for="destinatario">Destinatario (opcional)</label>
-          <input type="text" id="destinatario" placeholder="Ej. Dirección, área o dependencia" />
+          <div class="field-group">
+            <label for="destinatario">Destinatario (opcional)</label>
+            <input type="text" id="destinatario" placeholder="Ej. Dirección, área o dependencia" />
+          </div>
 
-          <button type="submit" class="btn-primary" id="btnGenerar">Generar Folio</button>
-          <div class="msg-error" id="formError"></div>
+          <button type="submit" class="btn btn-submit" id="btnGenerar">Asignar Folio Ahora</button>
+          <div class="error-text" id="formError"></div>
         </form>
 
-        <div class="result-box" id="resultBox">
-          <div>Folio asignado:</div>
-          <div class="result-folio" id="resultFolio"></div>
-          <button type="button" class="btn-sm" id="btnCopiarResultado">Copiar folio</button>
+        <div class="folio-card-alert" id="resultBox">
+          <div class="caption">Folio asignado correctamente</div>
+          <div class="assigned-number" id="resultFolio"></div>
+          <button type="button" class="btn btn-chip" id="btnCopiarResultado">Copiar folio</button>
         </div>
       </section>
 
-      <section class="card">
-        <h2>Historial de folios</h2>
-        <div class="toolbar">
-          <input type="search" id="buscador" placeholder="Buscar por folio, asunto, solicitante o destinatario..." />
-          <button type="button" class="btn-sm" id="btnRefrescar">Actualizar</button>
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Historial y consulta</h2>
+          <button type="button" class="btn btn-chip" id="btnRefrescar">Actualizar</button>
         </div>
-        <div class="table-wrap">
+
+        <div class="search-bar">
+          <input type="search" id="buscador" placeholder="Buscar por folio, asunto, solicitante o destinatario..." />
+        </div>
+
+        <div class="table-box">
           <table>
             <thead>
               <tr>
@@ -168,7 +516,7 @@
                 <th>Solicitante</th>
                 <th>Asunto</th>
                 <th>Estado</th>
-                <th>Acciones</th>
+                <th>Acción</th>
               </tr>
             </thead>
             <tbody id="tablaBody">
@@ -177,6 +525,10 @@
           </table>
         </div>
       </section>
+    </div>
+
+    <div class="footer-note">
+      CMPC-GIRyBT Tonatico · Asignación consecutiva sincronizada en tiempo real
     </div>
   </div>
 
@@ -195,6 +547,16 @@
       return JSON.parse(text);
     }
 
+    function actualizarContadores(lista) {
+      const total = lista.length;
+      const cancelados = lista.filter(r => String(r.estado || '').toLowerCase().startsWith('cancelado')).length;
+      const activos = total - cancelados;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statActivos').textContent = activos;
+      document.getElementById('statCancelados').textContent = cancelados;
+    }
+
     async function cargarHistorial() {
       const tbody = document.getElementById('tablaBody');
       try {
@@ -203,8 +565,9 @@
         const data = JSON.parse(text);
         if (!data.ok) throw new Error(data.error || 'Error al cargar');
 
-        document.getElementById('nextPreview').textContent = `Siguiente: ${data.siguientePreview}`;
+        document.getElementById('nextPreview').textContent = data.siguientePreview;
         historialCache = data.historial || [];
+        actualizarContadores(historialCache);
         renderTabla(historialCache);
       } catch (err) {
         tbody.innerHTML = `<tr><td colspan="5" style="color:#b91c1c;">No se pudo conectar con la hoja: ${escapeHtml(err.message)}</td></tr>`;
@@ -221,26 +584,26 @@
       tbody.innerHTML = lista.map(item => {
         const cancelado = String(item.estado || '').toLowerCase().startsWith('cancelado');
         const badge = cancelado
-          ? `<span class="status-cancel">${escapeHtml(item.estado)}</span>`
-          : `<span class="status-ok">${escapeHtml(item.estado || 'Activo')}</span>`;
+          ? `<span class="pill pill-cancel">${escapeHtml(item.estado)}</span>`
+          : `<span class="pill pill-active">${escapeHtml(item.estado || 'Activo')}</span>`;
 
         const btnCancelar = cancelado
           ? ''
-          : `<button type="button" class="btn-sm btn-cancel" onclick="cancelarFolio('${escapeJs(item.folio)}')">Cancelar</button>`;
+          : `<button type="button" class="btn btn-chip btn-cancel" onclick="cancelarFolio('${escapeJs(item.folio)}')">Cancelar</button>`;
 
         return `
           <tr>
-            <td class="folio-pill">
-              ${escapeHtml(item.folio)}<br>
-              <button type="button" class="btn-sm" onclick="copiarTexto('${escapeJs(item.folio)}')">Copiar</button>
+            <td>
+              <span class="folio-code">${escapeHtml(item.folio)}</span>
+              <button type="button" class="btn btn-chip" onclick="copiarTexto('${escapeJs(item.folio)}')">Copiar</button>
             </td>
             <td>
-              <strong>${escapeHtml(item.solicitante)}</strong><br>
-              <small style="color:#64748b;">${escapeHtml(item.fecha)}</small>
+              <strong>${escapeHtml(item.solicitante)}</strong>
+              <span class="meta-sub">${escapeHtml(item.fecha)}</span>
             </td>
             <td>
               ${escapeHtml(item.asunto)}
-              ${item.destinatario ? `<br><small style="color:#64748b;">Para: ${escapeHtml(item.destinatario)}</small>` : ''}
+              ${item.destinatario ? `<span class="meta-sub">Para: ${escapeHtml(item.destinatario)}</span>` : ''}
             </td>
             <td>${badge}</td>
             <td>${btnCancelar}</td>
@@ -282,7 +645,7 @@
         errBox.textContent = err.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Generar Folio';
+        btn.textContent = 'Asignar Folio Ahora';
       }
     });
 
