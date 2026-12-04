@@ -1,761 +1,1528 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Folios CMPC-GIRyBT | Tonatico</title>
-  <style>
-    :root {
-      --bg: #eef2f6;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #526071;
-      --line: #dbe3ec;
-      --accent: #c2410c;
-      --accent-dark: #9a3412;
-      --accent-soft: #fff7ed;
-      --ok-bg: #dcfce7;
-      --ok-ink: #166534;
-      --cancel-bg: #fee2e2;
-      --cancel-ink: #991b1b;
-      --shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.14);
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#111827" />
+<title>Folios CMPC-GIRyBT | Tonatico</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c2410c'/%3E%3Ctext x='50' y='66' font-size='52' font-family='system-ui' font-weight='800' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
+<style>
+  :root, [data-theme="light"] {
+    --bg: #eef2f6;
+    --bg-grad: radial-gradient(circle at top right, rgba(194,65,12,.09), transparent 42%),
+               radial-gradient(circle at bottom left, rgba(22,163,74,.06), transparent 45%);
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #f1f5f9;
+    --ink: #0f172a;
+    --muted: #526071;
+    --line: #dbe3ec;
+    --line-soft: #eef2f6;
+    --accent: #c2410c;
+    --accent-dark: #9a3412;
+    --accent-soft: #fff7ed;
+    --ok: #16a34a;
+    --ok-bg: #dcfce7;
+    --ok-ink: #166534;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --danger-ink: #991b1b;
+    --info: #2563eb;
+    --info-bg: #dbeafe;
+    --info-ink: #1e40af;
+    --shadow: 0 10px 28px -12px rgba(15,23,42,.14);
+    --shadow-sm: 0 4px 14px -10px rgba(15,23,42,.12);
+    --shadow-lg: 0 24px 48px -16px rgba(15,23,42,.22);
+    --input-bg: #f8fafc;
+    --hero-1: #111827;
+    --hero-2: #1e293b;
+  }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
+  [data-theme="dark"] {
+    --bg: #0b1220;
+    --bg-grad: radial-gradient(circle at top right, rgba(251,146,60,.10), transparent 42%),
+               radial-gradient(circle at bottom left, rgba(22,163,74,.08), transparent 45%);
+    --surface: #111a2c;
+    --surface-2: #0f172a;
+    --surface-3: #16233a;
+    --ink: #e2e8f0;
+    --muted: #94a3b8;
+    --line: #1e293b;
+    --line-soft: #16233a;
+    --accent: #fb923c;
+    --accent-dark: #f97316;
+    --accent-soft: #1c1206;
+    --ok: #22c55e;
+    --ok-bg: #052e16;
+    --ok-ink: #86efac;
+    --danger: #f87171;
+    --danger-bg: #450a0a;
+    --danger-ink: #fca5a5;
+    --info: #60a5fa;
+    --info-bg: #0c2340;
+    --info-ink: #93c5fd;
+    --shadow: 0 10px 28px -12px rgba(0,0,0,.6);
+    --shadow-sm: 0 4px 14px -10px rgba(0,0,0,.5);
+    --shadow-lg: 0 24px 48px -16px rgba(0,0,0,.7);
+    --input-bg: #0f172a;
+    --hero-1: #050b16;
+    --hero-2: #0f172a;
+  }
 
-    html, body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
+  * { box-sizing: border-box; margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
 
-    body {
-      background:
-        radial-gradient(circle at top right, rgba(194, 65, 12, 0.08), transparent 42%),
-        var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-      padding: 14px;
-    }
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
 
-    .app-shell {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-    }
+  body {
+    background: var(--bg-grad), var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 14px;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .3s, color .3s;
+  }
 
-    /* Encabezado institucional alineado al 100% del contenedor */
-    .hero {
-      width: 100%;
-      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
-      color: #f8fafc;
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 14px;
-    }
+  .app-shell { width: 100%; max-width: 1160px; margin: 0 auto; }
 
-    .hero-top {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      width: 100%;
-    }
+  /* ==================== HERO ==================== */
+  .hero {
+    width: 100%;
+    background: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 100%);
+    color: #f8fafc;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255,255,255,.06);
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; top: -60%; right: -10%;
+    width: 380px; height: 380px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(251,146,60,.22), transparent 65%);
+    pointer-events: none;
+  }
+  .hero-top {
+    display: flex; flex-direction: column; gap: 14px;
+    width: 100%; position: relative; z-index: 1;
+  }
+  @media (min-width: 840px) {
+    .hero { padding: 22px 24px; margin-bottom: 18px; }
+    .hero-top { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+  }
+  .brand-logos { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; width: 100%; }
+  .logo-emblem {
+    width: 52px; height: 52px; border-radius: 12px; object-fit: cover;
+    background: #090d16; border: 1px solid rgba(245,158,11,.45);
+    padding: 2px; flex-shrink: 0;
+  }
+  .logo-banner {
+    height: 44px; max-width: 100%; width: auto; object-fit: contain;
+    border-radius: 8px; background: #090d16; padding: 4px 8px;
+    border: 1px solid rgba(255,255,255,.12);
+  }
+  .hero-titles { min-width: 0; flex: 1 1 220px; }
+  .hero-titles h1 {
+    font-size: 1.3rem; letter-spacing: -.015em; line-height: 1.22;
+    background: linear-gradient(90deg, #fff, #fed7aa);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-titles p { font-size: .85rem; color: #cbd5e1; margin-top: 5px; line-height: 1.35; }
 
-    @media (min-width: 840px) {
-      .hero {
-        padding: 20px 22px;
-        margin-bottom: 18px;
-      }
-      .hero-top {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
-    }
+  .hero-right { display: flex; align-items: center; gap: 10px; width: 100%; }
+  @media (min-width: 840px) { .hero-right { width: auto; flex-shrink: 0; } }
 
-    .brand-logos {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      min-width: 0;
-      width: 100%;
-    }
+  .next-folio-box {
+    flex: 1;
+    background: linear-gradient(135deg, rgba(255,247,237,.98), rgba(254,215,170,.9));
+    color: var(--accent-dark);
+    border: 1px solid #fdba74;
+    border-radius: 12px; padding: 10px 14px; text-align: left;
+    min-width: 0;
+  }
+  [data-theme="dark"] .next-folio-box {
+    background: linear-gradient(135deg, rgba(28,18,6,.98), rgba(67,37,12,.9));
+    border-color: #9a3412;
+  }
+  .next-folio-label {
+    display: block; font-size: .7rem; text-transform: uppercase;
+    letter-spacing: .07em; font-weight: 700; color: var(--accent);
+    opacity: .9;
+  }
+  .next-folio-value {
+    font-size: 1rem; font-weight: 800; margin-top: 2px;
+    word-break: break-word; font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 840px) { .next-folio-box { flex: initial; min-width: 230px; text-align: right; } }
 
-    .logo-emblem {
-      width: 52px;
-      height: 52px;
-      border-radius: 11px;
-      object-fit: cover;
-      background: #090d16;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      padding: 2px;
-      flex-shrink: 0;
-    }
+  .theme-btn {
+    width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.08);
+    color: #f8fafc; cursor: pointer; display: grid; place-items: center;
+    transition: background .2s, transform .1s;
+  }
+  .theme-btn:hover { background: rgba(255,255,255,.16); }
+  .theme-btn:active { transform: scale(.94); }
+  .theme-btn svg { width: 18px; height: 18px; }
+  [data-theme="light"] .icon-moon { display: none; }
+  [data-theme="dark"] .icon-sun { display: none; }
 
-    .logo-banner {
-      height: 44px;
-      max-width: 100%;
-      width: auto;
-      object-fit: contain;
-      border-radius: 8px;
-      background: #090d16;
-      padding: 4px 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
+  /* ==================== STATS ==================== */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 10px; margin-bottom: 14px; width: 100%;
+  }
+  @media (min-width: 700px) {
+    .stats-row { grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 13px; padding: 13px 15px;
+    box-shadow: var(--shadow-sm);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    transition: transform .15s, box-shadow .2s, border-color .2s;
+  }
+  .stat-card:hover { transform: translateY(-1px); box-shadow: var(--shadow); border-color: var(--accent); }
+  .stat-meta { min-width: 0; }
+  .stat-label {
+    font-size: .72rem; color: var(--muted); font-weight: 600;
+    text-transform: uppercase; letter-spacing: .05em;
+  }
+  .stat-num {
+    font-size: 1.35rem; font-weight: 800; color: var(--ink);
+    font-variant-numeric: tabular-nums; line-height: 1.1; margin-top: 3px;
+  }
+  .stat-num.accent { color: var(--accent); }
+  .stat-num.ok { color: var(--ok); }
+  .stat-num.danger { color: var(--danger); }
+  .stat-icon {
+    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+    display: grid; place-items: center;
+    background: var(--surface-3); color: var(--muted);
+  }
+  .stat-icon.accent { background: var(--accent-soft); color: var(--accent); }
+  .stat-icon.ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .stat-icon.danger { background: var(--danger-bg); color: var(--danger-ink); }
+  .stat-icon svg { width: 19px; height: 19px; }
 
-    .hero-titles {
-      min-width: 0;
-      flex: 1 1 220px;
-    }
+  /* Donut */
+  .donut-card { justify-content: center; gap: 14px; }
+  @media (min-width: 700px) { .donut-card { justify-content: space-between; } }
+  .donut {
+    width: 68px; height: 68px; border-radius: 50%;
+    position: relative; flex-shrink: 0;
+    background: var(--line);
+    display: grid; place-items: center;
+    transition: background .5s;
+  }
+  .donut::before {
+    content: ""; position: absolute; inset: 9px;
+    background: var(--surface); border-radius: 50%;
+  }
+  .donut-center {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; line-height: 1;
+  }
+  .donut-center span { font-size: .92rem; font-weight: 800; color: var(--ink); }
+  .donut-center small {
+    font-size: .5rem; color: var(--muted); margin-top: 2px;
+    text-transform: uppercase; letter-spacing: .06em; font-weight: 700;
+  }
 
-    .hero-titles h1 {
-      font-size: 1.24rem;
-      letter-spacing: -0.01em;
-      line-height: 1.25;
-    }
+  /* ==================== MAIN GRID ==================== */
+  .main-grid { display: grid; grid-template-columns: 1fr; gap: 14px; width: 100%; }
+  @media (min-width: 900px) {
+    .main-grid { grid-template-columns: 385px minmax(0,1fr); gap: 18px; align-items: start; }
+  }
+  .panel {
+    width: 100%; min-width: 0;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  @media (min-width: 900px) { .panel { padding: 20px; } }
+  .panel-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .panel-header h2 {
+    font-size: 1.02rem; font-weight: 700; display: flex; align-items: center; gap: 8px;
+  }
+  .panel-header h2 svg { width: 17px; height: 17px; color: var(--accent); }
+  .panel-header-actions { display: flex; align-items: center; gap: 6px; }
 
-    .hero-titles p {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      margin-top: 4px;
-      line-height: 1.35;
-    }
+  /* ==================== FORM ==================== */
+  .field-group { margin-bottom: 13px; position: relative; }
+  label {
+    display: block; font-size: .8rem; font-weight: 600;
+    margin-bottom: 6px; color: var(--ink); opacity: .85;
+  }
+  label .req { color: var(--danger); }
+  select, textarea, input[type="text"], input[type="search"], input[type="password"] {
+    width: 100%; max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: .92rem;
+    color: var(--ink);
+    background: var(--input-bg);
+    transition: border-color .15s, background-color .15s, box-shadow .15s;
+    font-family: inherit;
+  }
+  select:focus, textarea:focus, input:focus {
+    outline: none; background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(194,65,12,.16);
+  }
+  textarea { min-height: 88px; resize: vertical; line-height: 1.45; }
+  .char-counter {
+    position: absolute; right: 10px; bottom: 8px;
+    font-size: .7rem; color: var(--muted); pointer-events: none;
+  }
+  .hint {
+    font-size: .72rem; color: var(--muted); margin-top: 6px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  kbd {
+    background: var(--surface-3); border: 1px solid var(--line);
+    border-radius: 4px; padding: 1px 5px; font-size: .68rem;
+    font-family: ui-monospace, monospace; color: var(--ink);
+  }
 
-    .next-folio-box {
-      width: 100%;
-      background: rgba(255, 247, 237, 0.96);
-      color: var(--accent-dark);
-      border: 1px solid #fdba74;
-      border-radius: 12px;
-      padding: 10px 14px;
-      text-align: left;
-    }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: none; border-radius: 10px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+    transition: transform .08s, background-color .15s, opacity .15s, box-shadow .2s;
+    font-size: .85rem;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
+  .btn svg { width: 15px; height: 15px; }
 
-    @media (min-width: 840px) {
-      .next-folio-box {
-        width: auto;
-        min-width: 220px;
-        text-align: right;
-        flex-shrink: 0;
-      }
-    }
+  .btn-submit {
+    width: 100%; padding: 12px 16px; font-size: .95rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color: #fff;
+    box-shadow: 0 8px 20px -8px rgba(194,65,12,.6);
+  }
+  .btn-submit:hover:not(:disabled) {
+    box-shadow: 0 10px 24px -8px rgba(194,65,12,.75);
+    transform: translateY(-1px);
+  }
+  .btn-submit:active:not(:disabled) { transform: translateY(0); }
+  .spinner {
+    width: 15px; height: 15px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    animation: spin .7s linear infinite;
+    display: none;
+  }
+  .btn-submit.is-loading .spinner { display: inline-block; }
+  .btn-submit.is-loading .btn-label { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
-    .next-folio-label {
-      display: block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-weight: 700;
-      color: var(--accent);
-    }
+  .btn-chip {
+    padding: 6px 10px; font-size: .76rem;
+    background: var(--surface-3); color: var(--ink);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .btn-chip:hover { background: var(--line-soft); }
+  .btn-chip svg { width: 13px; height: 13px; }
 
-    .next-folio-value {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-top: 2px;
-      word-break: break-word;
-    }
+  .btn-ghost {
+    background: transparent; color: var(--muted);
+    border: 1px solid var(--line); padding: 6px 10px;
+  }
+  .btn-ghost:hover { color: var(--ink); background: var(--surface-3); }
 
-    /* Tarjetas de métricas rápidas */
-    .stats-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-      width: 100%;
-    }
+  .btn-danger {
+    background: var(--danger-bg); color: var(--danger-ink);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+    padding: 6px 10px; font-size: .76rem;
+  }
+  .btn-danger:hover { background: color-mix(in srgb, var(--danger) 20%, var(--danger-bg)); }
 
-    @media (min-width: 640px) {
-      .stats-row {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin-bottom: 18px;
-      }
-    }
+  .btn-primary {
+    background: var(--accent); color: #fff; padding: 9px 16px;
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
 
-    .stat-card {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 13px 16px;
-      box-shadow: 0 4px 14px -10px rgba(15, 23, 42, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+  .error-text {
+    color: var(--danger-ink); background: var(--danger-bg);
+    font-size: .82rem; margin-top: 10px;
+    padding: 8px 11px; border-radius: 8px;
+    display: none;
+  }
+  .error-text.show { display: block; }
 
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+  .folio-card-alert {
+    margin-top: 15px; padding: 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--ok-bg), color-mix(in srgb, var(--ok) 12%, var(--ok-bg)));
+    border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent);
+    display: none;
+    animation: slideDown .35s ease;
+  }
+  .folio-card-alert.show { display: block; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .folio-card-alert .caption {
+    font-size: .72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--ok-ink);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .folio-card-alert .caption svg { width: 14px; height: 14px; }
+  .folio-card-alert .assigned-number {
+    font-size: 1.25rem; font-weight: 800; color: var(--ok-ink);
+    margin: 6px 0 10px; word-break: break-word;
+    font-variant-numeric: tabular-nums;
+  }
+  .folio-card-alert .result-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    .stat-num {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
+  /* ==================== SEARCH + FILTERS ==================== */
+  .search-bar { display: flex; gap: 8px; margin-bottom: 10px; width: 100%; }
+  .search-input-wrap { position: relative; flex: 1; min-width: 0; }
+  .search-input-wrap input { padding-left: 34px; padding-right: 32px; }
+  .search-input-wrap .search-icon {
+    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    width: 15px; height: 15px; color: var(--muted); pointer-events: none;
+  }
+  .search-clear {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--surface-3); border: none;
+    display: none; place-items: center; cursor: pointer;
+    color: var(--muted);
+  }
+  .search-clear:hover { background: var(--line); color: var(--ink); }
+  .search-clear.show { display: grid; }
+  .search-clear svg { width: 12px; height: 12px; }
 
-    .stat-num.accent {
-      color: var(--accent);
-    }
+  .filters-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .tabs {
+    display: inline-flex; gap: 2px; padding: 3px;
+    background: var(--surface-3); border-radius: 9px;
+    border: 1px solid var(--line);
+  }
+  .tab {
+    padding: 6px 12px; font-size: .78rem; font-weight: 600;
+    border: none; background: transparent; color: var(--muted);
+    border-radius: 7px; cursor: pointer; font-family: inherit;
+    transition: background .15s, color .15s;
+    white-space: nowrap;
+  }
+  .tab.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+  .tab .tab-count {
+    display: inline-block; margin-left: 5px;
+    font-size: .68rem; padding: 1px 5px; border-radius: 6px;
+    background: var(--surface-3); color: var(--muted);
+  }
+  .tab.active .tab-count { background: var(--accent-soft); color: var(--accent); }
 
-    /* Distribución principal */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      width: 100%;
-    }
+  .sort-select {
+    font-size: .78rem; padding: 6px 8px;
+    border-radius: 8px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink);
+    cursor: pointer; font-family: inherit;
+  }
 
-    @media (min-width: 840px) {
-      .main-grid {
-        grid-template-columns: 375px minmax(0, 1fr);
-        gap: 18px;
-        align-items: start;
-      }
-    }
+  /* ==================== TABLE ==================== */
+  .table-box {
+    width: 100%; overflow-x: auto;
+    border: 1px solid var(--line); border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
+    background: var(--surface);
+  }
+  table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .85rem; }
+  thead th {
+    background: var(--surface-2); color: var(--muted);
+    font-weight: 700; font-size: .72rem;
+    text-transform: uppercase; letter-spacing: .04em;
+    padding: 11px 12px; border-bottom: 1px solid var(--line);
+    text-align: left; white-space: nowrap;
+    position: sticky; top: 0; z-index: 1;
+  }
+  tbody td {
+    padding: 12px; border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr { transition: background .15s; }
+  tbody tr:hover { background: var(--surface-2); }
+  tbody tr.is-new {
+    animation: highlightNew 2.4s ease;
+  }
+  @keyframes highlightNew {
+    0% { background: color-mix(in srgb, var(--ok) 22%, transparent); }
+    100% { background: transparent; }
+  }
 
-    .panel {
-      width: 100%;
-      min-width: 0;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
+  .folio-code {
+    font-weight: 800; color: var(--ink);
+    white-space: nowrap; display: block; margin-bottom: 6px;
+    font-variant-numeric: tabular-nums; letter-spacing: -.005em;
+  }
+  .meta-sub {
+    font-size: .76rem; color: var(--muted);
+    display: block; margin-top: 4px; word-break: break-word; line-height: 1.35;
+  }
+  .meta-sub strong { color: var(--ink); opacity: .85; font-weight: 600; }
+  .cell-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 
-    @media (min-width: 840px) {
-      .panel {
-        padding: 20px;
-      }
-    }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px;
+    font-size: .72rem; font-weight: 700; white-space: nowrap;
+  }
+  .pill::before {
+    content: ""; width: 5px; height: 5px; border-radius: 50%;
+    background: currentColor;
+  }
+  .pill-active { background: var(--ok-bg); color: var(--ok-ink); }
+  .pill-cancel { background: var(--danger-bg); color: var(--danger-ink); }
 
-    .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-    }
+  .empty-state {
+    text-align: center; padding: 40px 20px; color: var(--muted);
+  }
+  .empty-state svg { width: 46px; height: 46px; opacity: .4; margin-bottom: 12px; }
+  .empty-state h3 { font-size: .95rem; color: var(--ink); margin-bottom: 4px; }
+  .empty-state p { font-size: .82rem; }
 
-    .panel-header h2 {
-      font-size: 1.06rem;
-      font-weight: 700;
-    }
+  /* Skeleton */
+  .skeleton-row td { padding: 14px 12px; }
+  .skel {
+    height: 10px; border-radius: 6px;
+    background: linear-gradient(90deg, var(--surface-3) 25%, var(--line-soft) 50%, var(--surface-3) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
 
-    .field-group {
-      margin-bottom: 13px;
-    }
+  /* ==================== FOOTER ==================== */
+  .footer-note {
+    text-align: center; font-size: .76rem; color: var(--muted);
+    margin-top: 18px; padding-bottom: 8px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; flex-wrap: wrap;
+  }
+  .footer-note .dot { opacity: .5; }
 
-    label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: #334155;
-    }
+  /* ==================== TOASTS ==================== */
+  #toasts {
+    position: fixed; bottom: 18px; right: 18px; z-index: 9999;
+    display: flex; flex-direction: column; gap: 8px;
+    pointer-events: none; max-width: calc(100vw - 36px);
+  }
+  .toast {
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--info);
+    border-radius: 10px;
+    padding: 11px 15px; font-size: .85rem; font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    transform: translateX(120%); opacity: 0;
+    transition: transform .3s ease, opacity .3s ease;
+    pointer-events: auto; max-width: 340px;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .toast.show { transform: translateX(0); opacity: 1; }
+  .toast svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .toast-success { border-left-color: var(--ok); }
+  .toast-success svg { color: var(--ok); }
+  .toast-error { border-left-color: var(--danger); }
+  .toast-error svg { color: var(--danger); }
+  .toast-info svg { color: var(--info); }
 
-    select, textarea, input[type="text"], input[type="search"] {
-      width: 100%;
-      max-width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font-size: 0.92rem;
-      color: var(--ink);
-      background: #f8fafc;
-      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
-    }
+  /* ==================== MODAL ==================== */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 9000;
+    background: rgba(10,15,25,.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px;
+    animation: fadeIn .2s ease;
+  }
+  .modal-backdrop.show { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    select:focus, textarea:focus, input:focus {
-      outline: none;
-      background: #ffffff;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
-    }
+  .modal {
+    background: var(--surface); border-radius: 16px;
+    padding: 22px; width: 100%; max-width: 440px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--line);
+    animation: popIn .28s cubic-bezier(.2,.9,.3,1.1);
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(.93) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal h3 {
+    font-size: 1.08rem; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .modal h3 svg { width: 20px; height: 20px; color: var(--danger); }
+  .modal .modal-sub { font-size: .86rem; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+  .modal .modal-sub strong { color: var(--ink); }
+  .modal .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+  .modal-detail-grid { display: grid; gap: 10px; margin-bottom: 6px; }
+  .modal-detail-row {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 9px 12px; background: var(--surface-2);
+    border-radius: 9px; border: 1px solid var(--line-soft);
+  }
+  .modal-detail-row .dl {
+    font-size: .68rem; text-transform: uppercase; letter-spacing: .05em;
+    font-weight: 700; color: var(--muted);
+  }
+  .modal-detail-row .dv { font-size: .9rem; color: var(--ink); word-break: break-word; }
 
-    textarea {
-      min-height: 88px;
-      resize: vertical;
-    }
+  /* Print */
+  .print-area { display: none; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    body > *:not(.print-area) { display: none !important; }
+    .print-area { display: block !important; padding: 20px; }
+    .print-area h2 { font-size: 16pt; margin-bottom: 4px; }
+    .print-area .p-sub { font-size: 10pt; color: #555; margin-bottom: 20px; }
+    .print-area .p-row { margin-bottom: 12px; }
+    .print-area .p-label { font-size: 9pt; text-transform: uppercase; color: #666; letter-spacing: 1px; }
+    .print-area .p-value { font-size: 12pt; }
+    .print-area .p-folio { font-size: 20pt; font-weight: 800; margin: 8px 0 20px; }
+  }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: none;
-      border-radius: 9px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.08s, background-color 0.15s, opacity 0.15s;
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      transition-duration: .01ms !important;
     }
-
-    .btn:active {
-      transform: scale(0.99);
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 12px 16px;
-      font-size: 0.95rem;
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 6px 16px -6px rgba(194, 65, 12, 0.55);
-    }
-
-    .btn-submit:hover:not(:disabled) {
-      background: var(--accent-dark);
-    }
-
-    .btn-submit:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .btn-chip {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      background: #f1f5f9;
-      color: #1e293b;
-      border: 1px solid #e2e8f0;
-      white-space: nowrap;
-    }
-
-    .btn-chip:hover {
-      background: #e2e8f0;
-    }
-
-    .btn-cancel {
-      background: var(--cancel-bg);
-      color: var(--cancel-ink);
-      border: 1px solid #fecaca;
-    }
-
-    .btn-cancel:hover {
-      background: #fecaca;
-    }
-
-    .error-text {
-      color: #b91c1c;
-      font-size: 0.84rem;
-      margin-top: 8px;
-      min-height: 18px;
-    }
-
-    .folio-card-alert {
-      margin-top: 15px;
-      padding: 14px;
-      border-radius: 11px;
-      background: #f0fdf4;
-      border: 1px solid #86efac;
-      display: none;
-    }
-
-    .folio-card-alert .caption {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #15803d;
-    }
-
-    .folio-card-alert .assigned-number {
-      font-size: 1.22rem;
-      font-weight: 800;
-      color: #14532d;
-      margin: 4px 0 8px;
-    }
-
-    .search-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      width: 100%;
-    }
-
-    .search-bar input {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .table-box {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-      width: 100%;
-      min-width: 580px;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-
-    th {
-      background: #f8fafc;
-      color: #475569;
-      font-weight: 700;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 10px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-    }
-
-    td {
-      padding: 10px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background: #fafcff;
-    }
-
-    .folio-code {
-      font-weight: 800;
-      color: var(--ink);
-      white-space: nowrap;
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .meta-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: block;
-      margin-top: 3px;
-      word-break: break-word;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .pill-active {
-      background: var(--ok-bg);
-      color: var(--ok-ink);
-    }
-
-    .pill-cancel {
-      background: var(--cancel-bg);
-      color: var(--cancel-ink);
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 16px;
-    }
-  </style>
+  }
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="hero">
-      <div class="hero-top">
-        <div class="brand-logos">
-          <img src="emblema-tonatico.png" alt="Emblema Tonatico" class="logo-emblem" />
-          <img src="logo-gobierno-tonatico.png" alt="Tonatico Gobierno en Movimiento 2025-2027" class="logo-banner" />
-          <div class="hero-titles">
-            <h1>Control de Folios — CMPC-GIRyBT</h1>
-            <p>Coordinación Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos · Tonatico</p>
-          </div>
-        </div>
+<div class="app-shell">
 
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand-logos">
+        <img src="emblema-tonatico.png" alt="Emblema Tonatico" class="logo-emblem"
+             onerror="this.style.display='none'" />
+        <img src="logo-gobierno-tonatico.png" alt="Tonatico Gobierno en Movimiento 2025-2027"
+             class="logo-banner" onerror="this.style.display='none'" />
+        <div class="hero-titles">
+          <h1>Control de Folios — CMPC-GIRyBT</h1>
+          <p>Coordinación Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos · Tonatico</p>
+        </div>
+      </div>
+
+      <div class="hero-right">
         <div class="next-folio-box">
           <span class="next-folio-label">Próximo disponible</span>
-          <span class="next-folio-value" id="nextPreview">Cargando...</span>
+          <span class="next-folio-value" id="nextPreview">Cargando…</span>
         </div>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <div class="stats-row">
-      <div class="stat-card">
+  <!-- ============ STATS ============ -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-meta">
         <span class="stat-label">Folios registrados</span>
-        <span class="stat-num" id="statTotal">—</span>
+        <div class="stat-num" id="statTotal">0</div>
       </div>
-      <div class="stat-card">
+      <div class="stat-icon accent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+        </svg>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-meta">
         <span class="stat-label">Folios activos</span>
-        <span class="stat-num accent" id="statActivos">—</span>
+        <div class="stat-num ok" id="statActivos">0</div>
       </div>
-      <div class="stat-card">
+      <div class="stat-icon ok">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <path d="M22 4L12 14.01l-3-3"/>
+        </svg>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-meta">
         <span class="stat-label">Cancelados</span>
-        <span class="stat-num" id="statCancelados">—</span>
+        <div class="stat-num danger" id="statCancelados">0</div>
+      </div>
+      <div class="stat-icon danger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>
+        </svg>
       </div>
     </div>
-
-    <div class="main-grid">
-      <section class="panel">
-        <div class="panel-header">
-          <h2>Solicitar nuevo folio</h2>
+    <div class="stat-card donut-card">
+      <div class="stat-meta">
+        <span class="stat-label">Proporción activos</span>
+        <div class="stat-num accent" id="donutLabel" style="font-size:1rem;">—</div>
+      </div>
+      <div class="donut" id="donut" role="img" aria-label="Proporción de folios activos">
+        <div class="donut-center">
+          <span id="donutPct">—</span>
+          <small>activos</small>
         </div>
-
-        <form id="folioForm">
-          <div class="field-group">
-            <label for="solicitante">Solicitante</label>
-            <select id="solicitante" required>
-              <option value="">Selecciona tu nombre...</option>
-              <option value="Angel Rogel - Gestor de Riesgos">Angel Rogel - Gestor de Riesgos</option>
-              <option value="Reina Garcia - Auxiliar de Partes de Novedades">Reina Garcia - Auxiliar de Partes de Novedades</option>
-              <option value="Enrique Lopez - Auxiliar Administrativo">Enrique Lopez - Auxiliar Administrativo</option>
-              <option value="Omar Acosta - Auxiliar en Sistemas y Digitalización">Omar Acosta - Auxiliar en Sistemas y Digitalización</option>
-            </select>
-          </div>
-
-          <div class="field-group">
-            <label for="asunto">Asunto / Descripción del oficio</label>
-            <textarea id="asunto" placeholder="Ej. Opinión técnica de riesgo, atención a oficio, etc." required></textarea>
-          </div>
-
-          <div class="field-group">
-            <label for="destinatario">Destinatario (opcional)</label>
-            <input type="text" id="destinatario" placeholder="Ej. Dirección, área o dependencia" />
-          </div>
-
-          <button type="submit" class="btn btn-submit" id="btnGenerar">Asignar Folio Ahora</button>
-          <div class="error-text" id="formError"></div>
-        </form>
-
-        <div class="folio-card-alert" id="resultBox">
-          <div class="caption">Folio asignado correctamente</div>
-          <div class="assigned-number" id="resultFolio"></div>
-          <button type="button" class="btn btn-chip" id="btnCopiarResultado">Copiar folio</button>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-header">
-          <h2>Historial y consulta</h2>
-          <button type="button" class="btn btn-chip" id="btnRefrescar">Actualizar</button>
-        </div>
-
-        <div class="search-bar">
-          <input type="search" id="buscador" placeholder="Buscar por folio, asunto, solicitante o destinatario..." />
-        </div>
-
-        <div class="table-box">
-          <table>
-            <thead>
-              <tr>
-                <th>Folio</th>
-                <th>Solicitante</th>
-                <th>Asunto</th>
-                <th>Estado</th>
-                <th>Acción</th>
-              </tr>
-            </thead>
-            <tbody id="tablaBody">
-              <tr><td colspan="5">Cargando registros...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-
-    <div class="footer-note">
-      CMPC-GIRyBT Tonatico · Asignación consecutiva sincronizada en tiempo real
+      </div>
     </div>
   </div>
 
-  <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwZWGwpu812uvMJekeaa8CH42TxgQYOxSfzRR5RxLeqcgvsokjH_j7wMIvf3pv1maui/exec';
+  <!-- ============ MAIN ============ -->
+  <div class="main-grid">
 
-    let historialCache = [];
+    <!-- Nuevo folio -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          Solicitar nuevo folio
+        </h2>
+      </div>
 
-    async function apiPost(payload) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      const text = await res.text();
-      return JSON.parse(text);
+      <form id="folioForm" novalidate>
+        <div class="field-group">
+          <label for="solicitante">Solicitante <span class="req">*</span></label>
+          <select id="solicitante" required>
+            <option value="">Selecciona tu nombre…</option>
+            <option value="Angel Rogel - Gestor de Riesgos">Angel Rogel - Gestor de Riesgos</option>
+            <option value="Reina Garcia - Auxiliar de Partes de Novedades">Reina Garcia - Auxiliar de Partes de Novedades</option>
+            <option value="Enrique Lopez - Auxiliar Administrativo">Enrique Lopez - Auxiliar Administrativo</option>
+            <option value="Omar Acosta - Auxiliar en Sistemas y Digitalización">Omar Acosta - Auxiliar en Sistemas y Digitalización</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="asunto">Asunto / Descripción del oficio <span class="req">*</span></label>
+          <textarea id="asunto" placeholder="Ej. Opinión técnica de riesgo, atención a oficio, etc." required maxlength="500"></textarea>
+          <span class="char-counter"><span id="charCount">0</span>/500</span>
+        </div>
+
+        <div class="field-group">
+          <label for="destinatario">Destinatario <span style="font-weight:400; opacity:.6;">(opcional)</span></label>
+          <input type="text" id="destinatario" placeholder="Ej. Dirección, área o dependencia" maxlength="200" />
+        </div>
+
+        <button type="submit" class="btn btn-submit" id="btnGenerar">
+          <span class="btn-label">Asignar Folio Ahora</span>
+          <span class="spinner"></span>
+        </button>
+
+        <div class="hint">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          Presiona <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para enviar rápido
+        </div>
+
+        <div class="error-text" id="formError"></div>
+      </form>
+
+      <div class="folio-card-alert" id="resultBox" role="status">
+        <div class="caption">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+          Folio asignado correctamente
+        </div>
+        <div class="assigned-number" id="resultFolio"></div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-chip" id="btnCopiarResultado">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copiar folio
+          </button>
+          <button type="button" class="btn btn-chip" id="btnCerrarResultado">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historial -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/>
+          </svg>
+          Historial y consulta
+        </h2>
+        <div class="panel-header-actions">
+          <button type="button" class="btn btn-chip" id="btnExportar" title="Exportar CSV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            CSV
+          </button>
+          <button type="button" class="btn btn-chip" id="btnRefrescar" title="Actualizar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M23 4v6h-6M1 20v-6h6"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            Actualizar
+          </button>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="search" id="buscador" placeholder="Buscar por folio, asunto, solicitante o destinatario…" autocomplete="off" />
+          <button type="button" class="search-clear" id="searchClear" aria-label="Limpiar búsqueda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-filter="all" role="tab">Todos <span class="tab-count" id="countAll">0</span></button>
+          <button type="button" class="tab" data-filter="active" role="tab">Activos <span class="tab-count" id="countActive">0</span></button>
+          <button type="button" class="tab" data-filter="cancel" role="tab">Cancelados <span class="tab-count" id="countCancel">0</span></button>
+        </div>
+        <select class="sort-select" id="sortSelect" aria-label="Ordenar">
+          <option value="recent">Más recientes primero</option>
+          <option value="old">Más antiguos primero</option>
+          <option value="folio">Ordenar por folio (numérico)</option>
+        </select>
+      </div>
+
+      <div class="table-box" id="tableBox">
+        <table>
+          <thead>
+            <tr>
+              <th>Folio</th>
+              <th>Solicitante / Fecha</th>
+              <th>Asunto</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaBody">
+            <tr class="skeleton-row"><td colspan="5"><div class="skel" style="width:100%"></div></td></tr>
+            <tr class="skeleton-row"><td colspan="5"><div class="skel" style="width:80%"></div></td></tr>
+            <tr class="skeleton-row"><td colspan="5"><div class="skel" style="width:65%"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="footer-note">
+    <span>CMPC-GIRyBT Tonatico</span>
+    <span class="dot">·</span>
+    <span>Asignación consecutiva sincronizada</span>
+    <span class="dot">·</span>
+    <span id="lastUpdate">—</span>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<!-- MODAL: Cancelar -->
+<div class="modal-backdrop" id="cancelModal" role="dialog" aria-modal="true" aria-labelledby="cancelTitle">
+  <div class="modal">
+    <h3 id="cancelTitle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+      </svg>
+      Cancelar folio
+    </h3>
+    <p class="modal-sub">Vas a cancelar el folio <strong id="cancelFolioName"></strong>. Esta acción quedará registrada en el historial.</p>
+    <div class="field-group">
+      <label for="motivoInput">Motivo de cancelación</label>
+      <input type="text" id="motivoInput" placeholder="Ej. Error de captura, duplicado…" maxlength="150" />
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="cancelModalClose">Cancelar</button>
+      <button type="button" class="btn btn-danger" id="cancelModalConfirm" style="padding:9px 16px;font-size:.85rem;">Confirmar cancelación</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Detalle -->
+<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal">
+    <h3 id="detailTitle" style="color:var(--accent);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--accent);">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+      </svg>
+      Detalle del folio
+    </h3>
+    <div class="modal-detail-grid" id="detailContent"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="detailClose">Cerrar</button>
+      <button type="button" class="btn btn-chip" id="detailCopy" style="padding:8px 14px;">Copiar folio</button>
+      <button type="button" class="btn btn-primary" id="detailPrint">Imprimir</button>
+    </div>
+  </div>
+</div>
+
+<!-- ÁREA DE IMPRESIÓN -->
+<div class="print-area" id="printArea"></div>
+
+<script>
+  'use strict';
+
+  /* ============================================================
+     CONSTANTES Y ESTADO
+  ============================================================ */
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwZWGwpu812uvMJekeaa8CH42TxgQYOxSfzRR5RxLeqcgvsokjH_j7wMIvf3pv1maui/exec';
+
+  const state = {
+    historial: [],
+    filter: 'all',
+    query: '',
+    sort: 'recent',
+    folioToCancel: null,
+    canceling: false,
+    detailFolio: null,
+    nuevos: new Set(),
+    loading: false,
+    lastUpdate: null,
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  /* ============================================================
+     UTILIDADES
+  ============================================================ */
+  function escapeHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, m => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[m]));
+  }
+  function escapeJs(s) {
+    return String(s ?? '').replace(/\/g,'\\').replace(/'/g,"\'");
+  }
+
+  function extractFolioNumber(item) {
+    if (item && item.consecutivo !== undefined && item.consecutivo !== null && item.consecutivo !== '') {
+      const n = Number(item.consecutivo);
+      if (!Number.isNaN(n)) return n;
     }
+    const match = String(item?.folio || '').match(/\/(\d+)\//);
+    return match ? Number(match[1]) : 0;
+  }
 
-    function actualizarContadores(lista) {
-      const total = lista.length;
-      const cancelados = lista.filter(r => String(r.estado || '').toLowerCase().startsWith('cancelado')).length;
-      const activos = total - cancelados;
+  function extractCancelReason(item) {
+    if (item && item.motivo) return String(item.motivo).trim();
+    const estado = String(item?.estado || '').trim();
+    const match = estado.match(/^cancelado\s*\((.+)\)$/i);
+    return match ? match[1].trim() : '';
+  }
 
-      document.getElementById('statTotal').textContent = total;
-      document.getElementById('statActivos').textContent = activos;
-      document.getElementById('statCancelados').textContent = cancelados;
+  function toast(msg, type = 'info', duration = 3000) {
+    const icons = {
+      success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>',
+      error:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>',
+      info:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+    };
+    const el = document.createElement('div');
+    el.className = `toast toast-${type}`;
+    el.innerHTML = `${icons[type] || icons.info}<span>${escapeHtml(msg)}</span>`;
+    $('toasts').appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    setTimeout(() => {
+      el.classList.remove('show');
+      setTimeout(() => el.remove(), 300);
+    }, duration);
+  }
+
+  function animateNumber(el, target) {
+    const start = parseInt(el.textContent, 10) || 0;
+    if (start === target) { el.textContent = target; return; }
+    const duration = 420;
+    const t0 = performance.now();
+    function step(t) {
+      const p = Math.min(1, (t - t0) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(start + (target - start) * eased);
+      if (p < 1) requestAnimationFrame(step);
     }
+    requestAnimationFrame(step);
+  }
 
-    async function cargarHistorial() {
-      const tbody = document.getElementById('tablaBody');
-      try {
-        const res = await fetch(`${API_URL}?action=listar&t=${Date.now()}`);
-        const text = await res.text();
-        const data = JSON.parse(text);
-        if (!data.ok) throw new Error(data.error || 'Error al cargar');
-
-        document.getElementById('nextPreview').textContent = data.siguientePreview;
-        historialCache = data.historial || [];
-        actualizarContadores(historialCache);
-        renderTabla(historialCache);
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="5" style="color:#b91c1c;">No se pudo conectar con la hoja: ${escapeHtml(err.message)}</td></tr>`;
-      }
+  function formatDate(fecha) {
+    if (!fecha) return '';
+    const str = String(fecha).trim();
+    const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    if (isoMatch) {
+      return `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1]} ${isoMatch[4]}:${isoMatch[5]}`;
     }
+    return str;
+  }
 
-    function renderTabla(lista) {
-      const tbody = document.getElementById('tablaBody');
-      if (!lista.length) {
-        tbody.innerHTML = '<tr><td colspan="5">Sin registros que coincidan.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = lista.map(item => {
-        const cancelado = String(item.estado || '').toLowerCase().startsWith('cancelado');
-        const badge = cancelado
-          ? `<span class="pill pill-cancel">${escapeHtml(item.estado)}</span>`
-          : `<span class="pill pill-active">${escapeHtml(item.estado || 'Activo')}</span>`;
-
-        const btnCancelar = cancelado
-          ? ''
-          : `<button type="button" class="btn btn-chip btn-cancel" onclick="cancelarFolio('${escapeJs(item.folio)}')">Cancelar</button>`;
-
-        return `
-          <tr>
-            <td>
-              <span class="folio-code">${escapeHtml(item.folio)}</span>
-              <button type="button" class="btn btn-chip" onclick="copiarTexto('${escapeJs(item.folio)}')">Copiar</button>
-            </td>
-            <td>
-              <strong>${escapeHtml(item.solicitante)}</strong>
-              <span class="meta-sub">${escapeHtml(item.fecha)}</span>
-            </td>
-            <td>
-              ${escapeHtml(item.asunto)}
-              ${item.destinatario ? `<span class="meta-sub">Para: ${escapeHtml(item.destinatario)}</span>` : ''}
-            </td>
-            <td>${badge}</td>
-            <td>${btnCancelar}</td>
-          </tr>
-        `;
-      }).join('');
+  /* ============================================================
+     TEMA (claro / oscuro)
+  ============================================================ */
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('folio-theme', theme); } catch (e) {}
+  }
+  function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem('folio-theme'); } catch (e) {}
+    if (!saved) {
+      saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark' : 'light';
     }
+    applyTheme(saved);
+  }
+  $('themeToggle').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  });
 
-    document.getElementById('folioForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('btnGenerar');
-      const errBox = document.getElementById('formError');
-      errBox.textContent = '';
-
-      const solicitante = document.getElementById('solicitante').value.trim();
-      const asunto = document.getElementById('asunto').value.trim();
-      const destinatario = document.getElementById('destinatario').value.trim();
-
-      btn.disabled = true;
-      btn.textContent = 'Asignando...';
-
-      try {
-        const res = await apiPost({
-          action: 'generar',
-          solicitante,
-          asunto,
-          destinatario
-        });
-        if (!res.ok) throw new Error(res.error || 'No se pudo generar el folio');
-
-        const box = document.getElementById('resultBox');
-        document.getElementById('resultFolio').textContent = res.folio;
-        box.style.display = 'block';
-
-        document.getElementById('asunto').value = '';
-        document.getElementById('destinatario').value = '';
-        await cargarHistorial();
-      } catch (err) {
-        errBox.textContent = err.message;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Asignar Folio Ahora';
-      }
+  /* ============================================================
+     API
+  ============================================================ */
+  async function apiPost(payload) {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
     });
+    const text = await res.text();
+    return JSON.parse(text);
+  }
 
-    async function cancelarFolio(folio) {
-      const motivo = prompt(`Motivo para cancelar el folio ${folio}:`);
-      if (motivo === null) return;
-      try {
-        const res = await apiPost({
-          action: 'cancelar',
-          folio,
-          motivo: motivo.trim() || 'Error de captura'
-        });
-        if (!res.ok) throw new Error(res.error || 'Error al cancelar');
-        await cargarHistorial();
-      } catch (err) {
-        alert('Error: ' + err.message);
-      }
+  /* ============================================================
+     RENDER: contadores / dona
+  ============================================================ */
+  function actualizarContadores() {
+    const total = state.historial.length;
+    const cancelados = state.historial.filter(r =>
+      String(r.estado || '').toLowerCase().startsWith('cancelado')
+    ).length;
+    const activos = total - cancelados;
+
+    animateNumber($('statTotal'), total);
+    animateNumber($('statActivos'), activos);
+    animateNumber($('statCancelados'), cancelados);
+
+    $('countAll').textContent = total;
+    $('countActive').textContent = activos;
+    $('countCancel').textContent = cancelados;
+
+    const donut = $('donut');
+    if (total === 0) {
+      donut.style.background = 'var(--line)';
+      $('donutPct').textContent = '—';
+      $('donutLabel').textContent = 'Sin datos';
+      return;
+    }
+    const pct = Math.round((activos / total) * 100);
+    donut.style.background = `conic-gradient(var(--ok) 0 ${pct}%, var(--danger) ${pct}% 100%)`;
+    $('donutPct').textContent = pct + '%';
+    $('donutLabel').textContent = `${activos} de ${total}`;
+  }
+
+  /* ============================================================
+     FILTRO + ORDEN
+  ============================================================ */
+  function getFilteredSorted() {
+    let list = state.historial.slice();
+
+    if (state.filter === 'active') {
+      list = list.filter(r => !String(r.estado || '').toLowerCase().startsWith('cancelado'));
+    } else if (state.filter === 'cancel') {
+      list = list.filter(r => String(r.estado || '').toLowerCase().startsWith('cancelado'));
     }
 
-    document.getElementById('buscador').addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase().trim();
-      if (!q) return renderTabla(historialCache);
-      const filtrados = historialCache.filter(r =>
-        String(r.folio).toLowerCase().includes(q) ||
-        String(r.solicitante).toLowerCase().includes(q) ||
-        String(r.asunto).toLowerCase().includes(q) ||
-        String(r.destinatario).toLowerCase().includes(q)
+    const q = state.query.toLowerCase().trim();
+    if (q) {
+      list = list.filter(r =>
+        String(r.folio || '').toLowerCase().includes(q) ||
+        String(r.solicitante || '').toLowerCase().includes(q) ||
+        String(r.asunto || '').toLowerCase().includes(q) ||
+        String(r.destinatario || '').toLowerCase().includes(q) ||
+        String(r.estado || '').toLowerCase().includes(q)
       );
-      renderTabla(filtrados);
+    }
+
+    if (state.sort === 'folio') {
+      list.sort((a, b) => extractFolioNumber(a) - extractFolioNumber(b));
+    } else if (state.sort === 'old') {
+      list.reverse();
+    }
+
+    return list;
+  }
+
+  /* ============================================================
+     RENDER: tabla (preservando scroll horizontal)
+  ============================================================ */
+  function renderTabla() {
+    const tableBox = $('tableBox');
+    const prevScrollLeft = tableBox ? tableBox.scrollLeft : 0;
+    const tbody = $('tablaBody');
+    const list = getFilteredSorted();
+
+    if (!list.length) {
+      const emptyMsg = state.historial.length === 0
+        ? 'Aún no hay folios registrados. Asigna el primero desde el formulario.'
+        : 'No hay registros que coincidan con tu búsqueda o filtros.';
+      tbody.innerHTML = `
+        <tr><td colspan="5">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6M9 15h6M9 11h2"/>
+            </svg>
+            <h3>Sin resultados</h3>
+            <p>${emptyMsg}</p>
+          </div>
+        </td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list.map(item => {
+      const cancelado = String(item.estado || '').toLowerCase().startsWith('cancelado');
+      const badge = cancelado
+        ? `<span class="pill pill-cancel">${escapeHtml(item.estado || 'Cancelado')}</span>`
+        : `<span class="pill pill-active">${escapeHtml(item.estado || 'Activo')}</span>`;
+
+      const isNew = state.nuevos.has(item.folio);
+
+      return `
+        <tr class="${isNew ? 'is-new' : ''}">
+          <td>
+            <span class="folio-code">${escapeHtml(item.folio)}</span>
+            <div class="cell-actions">
+              <button type="button" class="btn btn-chip" onclick="copiarTexto('${escapeJs(item.folio)}')" title="Copiar folio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                Copiar
+              </button>
+            </div>
+          </td>
+          <td>
+            <strong>${escapeHtml(item.solicitante)}</strong>
+            <span class="meta-sub">${escapeHtml(formatDate(item.fecha))}</span>
+          </td>
+          <td>
+            <div>${escapeHtml(item.asunto)}</div>
+            ${item.destinatario ? `<span class="meta-sub"><strong>Para:</strong> ${escapeHtml(item.destinatario)}</span>` : ''}
+          </td>
+          <td>${badge}</td>
+          <td>
+            <div class="cell-actions">
+              <button type="button" class="btn btn-chip" onclick="abrirDetalle('${escapeJs(item.folio)}')" title="Ver detalle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                Ver
+              </button>
+              ${cancelado ? '' : `
+                <button type="button" class="btn btn-danger" onclick="abrirCancelar('${escapeJs(item.folio)}')" title="Cancelar folio">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>
+                  </svg>
+                  Cancelar
+                </button>`}
+            </div>
+          </td>
+        </tr>`;
+    }).join('');
+
+    if (tableBox && prevScrollLeft > 0) {
+      tableBox.scrollLeft = prevScrollLeft;
+    }
+  }
+
+  /* ============================================================
+     CARGA DEL HISTORIAL
+  ============================================================ */
+  async function cargarHistorial(silent = false) {
+    if (state.loading) return;
+    state.loading = true;
+    try {
+      const res = await fetch(`${API_URL}?action=listar&t=${Date.now()}`);
+      const text = await res.text();
+      const data = JSON.parse(text);
+      if (!data.ok) throw new Error(data.error || 'Error al cargar');
+
+      $('nextPreview').textContent = data.siguientePreview || '—';
+      state.historial = data.historial || [];
+      state.lastUpdate = new Date();
+      $('lastUpdate').textContent = 'Actualizado ' + state.lastUpdate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      actualizarContadores();
+      renderTabla();
+    } catch (err) {
+      if (!silent) {
+        $('tablaBody').innerHTML = `
+          <tr><td colspan="5">
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="color:var(--danger);opacity:.7">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <path d="M12 9v4M12 17h.01"/>
+              </svg>
+              <h3>No se pudo conectar</h3>
+              <p>${escapeHtml(err.message)}</p>
+            </div>
+          </td></tr>`;
+      }
+      toast('Error al cargar el historial', 'error');
+    } finally {
+      state.loading = false;
+    }
+  }
+
+  /* ============================================================
+     ENVÍO DE FORMULARIO
+  ============================================================ */
+  $('folioForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('btnGenerar');
+    const errBox = $('formError');
+    errBox.classList.remove('show');
+    errBox.textContent = '';
+
+    const solicitante = $('solicitante').value.trim();
+    const asunto = $('asunto').value.trim();
+    const destinatario = $('destinatario').value.trim();
+
+    if (!solicitante) { mostrarError('Selecciona un solicitante.'); return; }
+    if (!asunto) { mostrarError('El asunto es obligatorio.'); return; }
+
+    btn.disabled = true;
+    btn.classList.add('is-loading');
+
+    try {
+      const res = await apiPost({ action: 'generar', solicitante, asunto, destinatario });
+      if (!res.ok) throw new Error(res.error || 'No se pudo generar el folio');
+
+      $('resultFolio').textContent = res.folio;
+      $('resultBox').classList.add('show');
+      $('resultBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      state.nuevos.add(res.folio);
+      setTimeout(() => state.nuevos.delete(res.folio), 2500);
+
+      $('asunto').value = '';
+      $('destinatario').value = '';
+      $('charCount').textContent = '0';
+
+      toast(`Folio ${res.folio} asignado`, 'success');
+      await cargarHistorial(true);
+    } catch (err) {
+      mostrarError(err.message);
+      toast(err.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove('is-loading');
+    }
+  });
+
+  function mostrarError(msg) {
+    const errBox = $('formError');
+    errBox.textContent = msg;
+    errBox.classList.add('show');
+  }
+
+  $('asunto').addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      $('folioForm').requestSubmit();
+    }
+  });
+  $('destinatario').addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      $('folioForm').requestSubmit();
+    }
+  });
+
+  $('asunto').addEventListener('input', (e) => {
+    $('charCount').textContent = e.target.value.length;
+  });
+
+  $('btnCerrarResultado').addEventListener('click', () => {
+    $('resultBox').classList.remove('show');
+  });
+  $('btnCopiarResultado').addEventListener('click', () => {
+    copiarTexto($('resultFolio').textContent);
+  });
+
+  /* ============================================================
+     BÚSQUEDA / FILTROS / ORDEN
+  ============================================================ */
+  $('buscador').addEventListener('input', (e) => {
+    state.query = e.target.value;
+    $('searchClear').classList.toggle('show', state.query.length > 0);
+    renderTabla();
+  });
+  $('searchClear').addEventListener('click', () => {
+    $('buscador').value = '';
+    state.query = '';
+    $('searchClear').classList.remove('show');
+    $('buscador').focus();
+    renderTabla();
+  });
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      state.filter = tab.dataset.filter;
+      renderTabla();
     });
+  });
 
-    document.getElementById('btnRefrescar').addEventListener('click', cargarHistorial);
-    document.getElementById('btnCopiarResultado').addEventListener('click', () => {
-      const txt = document.getElementById('resultFolio').textContent;
-      copiarTexto(txt);
-    });
+  $('sortSelect').addEventListener('change', (e) => {
+    state.sort = e.target.value;
+    renderTabla();
+  });
 
-    function copiarTexto(texto) {
-      if (!texto) return;
-      navigator.clipboard?.writeText(texto).then(() => {
-        alert(`Copiado: ${texto}`);
-      }).catch(() => {
-        prompt('Copia el folio:', texto);
-      });
-    }
-
-    function escapeHtml(s) {
-      return String(s ?? '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function escapeJs(s) {
-      return String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-    }
-
+  $('btnRefrescar').addEventListener('click', () => {
     cargarHistorial();
-  </script>
+    toast('Actualizando…', 'info', 1500);
+  });
+
+  /* ============================================================
+     EXPORTAR CSV
+  ============================================================ */
+  $('btnExportar').addEventListener('click', () => {
+    const list = getFilteredSorted();
+    if (!list.length) { toast('No hay registros para exportar', 'error'); return; }
+    const headers = ['Folio','Solicitante','Fecha','Asunto','Destinatario','Estado'];
+    const rows = [headers];
+    list.forEach(r => {
+      rows.push([r.folio, r.solicitante, formatDate(r.fecha), r.asunto, r.destinatario || '', r.estado]);
+    });
+    const csv = rows.map(row =>
+      row.map(cell => `"${String(cell ?? '').replace(/"/g,'""')}"`).join(',')
+    ).join('
+');
+    const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `folios-cmpc-${new Date().toISOString().slice(0,10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    toast(`Exportados ${list.length} folios`, 'success');
+  });
+
+  /* ============================================================
+     COPIAR
+  ============================================================ */
+  function copiarTexto(texto) {
+    if (!texto) return;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto)
+        .then(() => toast(`Copiado: ${texto}`, 'success', 2000))
+        .catch(() => fallbackCopy(texto));
+    } else {
+      fallbackCopy(texto);
+    }
+  }
+  function fallbackCopy(texto) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = texto;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      toast(`Copiado: ${texto}`, 'success', 2000);
+    } catch (e) {
+      toast('No se pudo copiar', 'error');
+    }
+  }
+
+  /* ============================================================
+     MODAL: CANCELAR (con bloqueo anti-doble clic)
+  ============================================================ */
+  function abrirCancelar(folio) {
+    if (state.canceling) return;
+    state.folioToCancel = folio;
+    $('cancelFolioName').textContent = folio;
+    $('motivoInput').value = '';
+    $('cancelModalConfirm').disabled = false;
+    $('cancelModal').classList.add('show');
+    setTimeout(() => $('motivoInput').focus(), 120);
+  }
+  function cerrarCancelar() {
+    $('cancelModal').classList.remove('show');
+    state.folioToCancel = null;
+    $('cancelModalConfirm').disabled = false;
+  }
+  $('cancelModalClose').addEventListener('click', cerrarCancelar);
+  $('cancelModal').addEventListener('click', (e) => {
+    if (e.target === $('cancelModal') && !state.canceling) cerrarCancelar();
+  });
+  $('motivoInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      $('cancelModalConfirm').click();
+    }
+  });
+  $('cancelModalConfirm').addEventListener('click', async () => {
+    if (state.canceling) return;
+    const folio = state.folioToCancel;
+    if (!folio) return;
+    const motivo = $('motivoInput').value.trim() || 'Error de captura';
+    state.canceling = true;
+    $('cancelModalConfirm').disabled = true;
+    try {
+      const res = await apiPost({ action: 'cancelar', folio, motivo });
+      if (!res.ok) throw new Error(res.error || 'Error al cancelar');
+      cerrarCancelar();
+      toast(`Folio ${folio} cancelado`, 'success');
+      await cargarHistorial(true);
+    } catch (err) {
+      $('cancelModalConfirm').disabled = false;
+      toast('Error: ' + err.message, 'error');
+    } finally {
+      state.canceling = false;
+    }
+  });
+
+  /* ============================================================
+     MODAL: DETALLE
+  ============================================================ */
+  function abrirDetalle(folio) {
+    const item = state.historial.find(r => r.folio === folio);
+    if (!item) return;
+    state.detailFolio = item;
+
+    const cancelado = String(item.estado || '').toLowerCase().startsWith('cancelado');
+    const badge = cancelado
+      ? `<span class="pill pill-cancel">${escapeHtml(item.estado || 'Cancelado')}</span>`
+      : `<span class="pill pill-active">${escapeHtml(item.estado || 'Activo')}</span>`;
+
+    const motivo = extractCancelReason(item);
+    const rows = [
+      ['Folio', escapeHtml(item.folio)],
+      ['Estado', badge],
+      ['Solicitante', escapeHtml(item.solicitante)],
+      ['Fecha', escapeHtml(formatDate(item.fecha))],
+      ['Asunto', escapeHtml(item.asunto)],
+      ['Destinatario', item.destinatario ? escapeHtml(item.destinatario) : '<span style="color:var(--muted)">—</span>'],
+    ];
+    if (motivo) rows.push(['Motivo de cancelación', escapeHtml(motivo)]);
+
+    $('detailContent').innerHTML = rows.map(([k, v]) => `
+      <div class="modal-detail-row">
+        <span class="dl">${k}</span>
+        <span class="dv">${v}</span>
+      </div>
+    `).join('');
+
+    $('detailModal').classList.add('show');
+  }
+  function cerrarDetalle() {
+    $('detailModal').classList.remove('show');
+    state.detailFolio = null;
+  }
+  $('detailClose').addEventListener('click', cerrarDetalle);
+  $('detailModal').addEventListener('click', (e) => {
+    if (e.target === $('detailModal')) cerrarDetalle();
+  });
+  $('detailCopy').addEventListener('click', () => {
+    if (state.detailFolio) copiarTexto(state.detailFolio.folio);
+  });
+  $('detailPrint').addEventListener('click', () => {
+    if (!state.detailFolio) return;
+    imprimirFolio(state.detailFolio);
+  });
+
+  /* ============================================================
+     IMPRESIÓN
+  ============================================================ */
+  function imprimirFolio(item) {
+    const esc = escapeHtml;
+    const motivo = extractCancelReason(item);
+    $('printArea').innerHTML = `
+      <h2>Coordinación Municipal de Protección Civil, GIR y Bomberos</h2>
+      <div class="p-sub">Tonatico · CMPC-GIRyBT</div>
+      <div class="p-folio">${esc(item.folio)}</div>
+      <div class="p-row"><div class="p-label">Estado</div><div class="p-value">${esc(item.estado || 'Activo')}</div></div>
+      <div class="p-row"><div class="p-label">Solicitante</div><div class="p-value">${esc(item.solicitante)}</div></div>
+      <div class="p-row"><div class="p-label">Fecha</div><div class="p-value">${esc(formatDate(item.fecha))}</div></div>
+      <div class="p-row"><div class="p-label">Asunto</div><div class="p-value">${esc(item.asunto)}</div></div>
+      ${item.destinatario ? `<div class="p-row"><div class="p-label">Destinatario</div><div class="p-value">${esc(item.destinatario)}</div></div>` : ''}
+      ${motivo ? `<div class="p-row"><div class="p-label">Motivo de cancelación</div><div class="p-value">${esc(motivo)}</div></div>` : ''}
+    `;
+    window.print();
+  }
+
+  /* ============================================================
+     ATAJOS GLOBALES
+  ============================================================ */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if ($('cancelModal').classList.contains('show') && !state.canceling) cerrarCancelar();
+      if ($('detailModal').classList.contains('show')) cerrarDetalle();
+    }
+  });
+
+  /* ============================================================
+     AUTO-REFRESCO cada 45s (silencioso)
+  ============================================================ */
+  setInterval(() => {
+    if (document.visibilityState === 'visible') cargarHistorial(true);
+  }, 45000);
+
+  /* ============================================================
+     INICIALIZACIÓN
+  ============================================================ */
+  initTheme();
+  cargarHistorial();
+</script>
 </body>
 </html>
