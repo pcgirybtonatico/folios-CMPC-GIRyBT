@@ -735,7 +735,6 @@
     </div>
   </div>
 
-  <!-- Modal Cancelar -->
   <div class="modal-backdrop" id="cancelModal">
     <div class="modal">
       <h3>Cancelar folio</h3>
@@ -751,7 +750,6 @@
     </div>
   </div>
 
-  <!-- Modal Detalle -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal">
       <h3>Detalle del folio</h3>
@@ -1043,9 +1041,8 @@
       ]));
       const csv = filas.map(fila =>
         fila.map(celda => '"' + String(celda ?? '').replace(/"/g, '""') + '"').join(',')
-      ).join('
-');
-      const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+      ).join('\n');
+      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -1078,7 +1075,7 @@
     }
 
     function escapeJs(s) {
-      return String(s ?? '').replace(/\/g, '\\').replace(/'/g, "\'");
+      return String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
     cargarHistorial();
