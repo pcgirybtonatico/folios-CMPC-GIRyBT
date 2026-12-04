@@ -8,9 +8,12 @@
     :root {
       --bg: #eef2f6;
       --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #f1f5f9;
       --ink: #0f172a;
       --muted: #526071;
       --line: #dbe3ec;
+      --line-soft: #eef2f6;
       --accent: #c2410c;
       --accent-dark: #9a3412;
       --accent-soft: #fff7ed;
@@ -45,11 +48,10 @@
 
     .app-shell {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
-    /* Encabezado institucional alineado al 100% del contenedor */
     .hero {
       width: 100%;
       background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
@@ -163,9 +165,9 @@
       font-weight: 800;
       margin-top: 2px;
       word-break: break-word;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Tarjetas de métricas rápidas */
     .stats-row {
       display: grid;
       grid-template-columns: 1fr;
@@ -204,13 +206,13 @@
       font-size: 1.25rem;
       font-weight: 800;
       color: var(--ink);
+      font-variant-numeric: tabular-nums;
     }
 
     .stat-num.accent {
       color: var(--accent);
     }
 
-    /* Distribución principal */
     .main-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -250,11 +252,18 @@
       padding-bottom: 12px;
       margin-bottom: 14px;
       border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
     }
 
     .panel-header h2 {
       font-size: 1.06rem;
       font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .field-group {
@@ -309,6 +318,11 @@
       transform: scale(0.99);
     }
 
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .btn-submit {
       width: 100%;
       padding: 12px 16px;
@@ -322,22 +336,17 @@
       background: var(--accent-dark);
     }
 
-    .btn-submit:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
     .btn-chip {
       padding: 6px 10px;
       font-size: 0.78rem;
-      background: #f1f5f9;
-      color: #1e293b;
-      border: 1px solid #e2e8f0;
+      background: var(--surface-3);
+      color: var(--ink);
+      border: 1px solid var(--line);
       white-space: nowrap;
     }
 
     .btn-chip:hover {
-      background: #e2e8f0;
+      background: var(--line);
     }
 
     .btn-cancel {
@@ -348,6 +357,19 @@
 
     .btn-cancel:hover {
       background: #fecaca;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-3);
+      color: var(--ink);
     }
 
     .error-text {
@@ -384,13 +406,51 @@
     .search-bar {
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       width: 100%;
     }
 
     .search-bar input {
       flex: 1;
       min-width: 0;
+    }
+
+    .filters-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--accent-soft);
+      border-color: #fdba74;
+      color: var(--accent-dark);
+    }
+
+    .sort-select {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.8rem;
     }
 
     .table-box {
@@ -409,7 +469,7 @@
     }
 
     th {
-      background: #f8fafc;
+      background: var(--surface-2);
       color: #475569;
       font-weight: 700;
       font-size: 0.76rem;
@@ -422,7 +482,7 @@
 
     td {
       padding: 10px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--line-soft);
       vertical-align: top;
     }
 
@@ -440,6 +500,7 @@
       white-space: nowrap;
       display: block;
       margin-bottom: 5px;
+      font-variant-numeric: tabular-nums;
     }
 
     .meta-sub {
@@ -448,6 +509,12 @@
       display: block;
       margin-top: 3px;
       word-break: break-word;
+    }
+
+    .cell-actions {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
     }
 
     .pill {
@@ -469,6 +536,73 @@
       color: var(--cancel-ink);
     }
 
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.35);
+    }
+
+    .modal h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .detail-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .detail-item {
+      padding: 9px 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    .detail-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
     .footer-note {
       text-align: center;
       font-size: 0.78rem;
@@ -482,8 +616,8 @@
     <header class="hero">
       <div class="hero-top">
         <div class="brand-logos">
-          <img src="emblema-tonatico.png" alt="Emblema Tonatico" class="logo-emblem" />
-          <img src="logo-gobierno-tonatico.png" alt="Tonatico Gobierno en Movimiento 2025-2027" class="logo-banner" />
+          <img src="emblema-tonatico.png" alt="Emblema Tonatico" class="logo-emblem" onerror="this.style.display='none'" />
+          <img src="logo-gobierno-tonatico.png" alt="Tonatico Gobierno en Movimiento 2025-2027" class="logo-banner" onerror="this.style.display='none'" />
           <div class="hero-titles">
             <h1>Control de Folios — CMPC-GIRyBT</h1>
             <p>Coordinación Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos · Tonatico</p>
@@ -554,14 +688,30 @@
       <section class="panel">
         <div class="panel-header">
           <h2>Historial y consulta</h2>
-          <button type="button" class="btn btn-chip" id="btnRefrescar">Actualizar</button>
+          <div class="header-actions">
+            <button type="button" class="btn btn-chip" id="btnExportar">Exportar CSV</button>
+            <button type="button" class="btn btn-chip" id="btnRefrescar">Actualizar</button>
+          </div>
         </div>
 
         <div class="search-bar">
           <input type="search" id="buscador" placeholder="Buscar por folio, asunto, solicitante o destinatario..." />
         </div>
 
-        <div class="table-box">
+        <div class="filters-row">
+          <div class="filter-pills">
+            <button type="button" class="filter-pill active" data-filter="all">Todos</button>
+            <button type="button" class="filter-pill" data-filter="active">Activos</button>
+            <button type="button" class="filter-pill" data-filter="cancel">Cancelados</button>
+          </div>
+          <select id="ordenSelect" class="sort-select" aria-label="Ordenar historial">
+            <option value="recent">Más recientes primero</option>
+            <option value="old">Más antiguos primero</option>
+            <option value="folio">Por folio (numérico)</option>
+          </select>
+        </div>
+
+        <div class="table-box" id="tableBox">
           <table>
             <thead>
               <tr>
@@ -585,10 +735,41 @@
     </div>
   </div>
 
+  <!-- Modal Cancelar -->
+  <div class="modal-backdrop" id="cancelModal">
+    <div class="modal">
+      <h3>Cancelar folio</h3>
+      <p>Vas a marcar como cancelado el folio <strong id="cancelFolioLabel"></strong>. Ingresa el motivo:</p>
+      <div class="field-group">
+        <label for="motivoInput">Motivo</label>
+        <input type="text" id="motivoInput" placeholder="Ej. Error de captura" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btnCerrarCancel">Cerrar</button>
+        <button type="button" class="btn btn-cancel" id="btnConfirmarCancel" style="padding:8px 14px;font-size:0.85rem;">Confirmar cancelación</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detalle -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <h3>Detalle del folio</h3>
+      <div class="detail-list" id="detailBody"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btnCerrarDetail">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwZWGwpu812uvMJekeaa8CH42TxgQYOxSfzRR5RxLeqcgvsokjH_j7wMIvf3pv1maui/exec';
 
     let historialCache = [];
+    let filtroActual = 'all';
+    let ordenActual = 'recent';
+    let folioPendienteCancel = null;
+    let cancelandoEnCurso = false;
 
     async function apiPost(payload) {
       const res = await fetch(API_URL, {
@@ -600,6 +781,29 @@
       return JSON.parse(text);
     }
 
+    function extraerConsecutivo(item) {
+      if (item && item.consecutivo !== undefined && item.consecutivo !== null && item.consecutivo !== '') {
+        const num = Number(item.consecutivo);
+        if (!Number.isNaN(num)) return num;
+      }
+      const match = String(item?.folio || '').match(/\/(\d+)\//);
+      return match ? Number(match[1]) : 0;
+    }
+
+    function extraerMotivo(item) {
+      const estado = String(item?.estado || '').trim();
+      const match = estado.match(/^cancelado\s*\((.+)\)$/i);
+      return match ? match[1].trim() : '';
+    }
+
+    function formatearFecha(fecha) {
+      if (!fecha) return '';
+      const txt = String(fecha).trim();
+      const iso = txt.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+      if (iso) return `${iso[3]}/${iso[2]}/${iso[1]} ${iso[4]}:${iso[5]}`;
+      return txt;
+    }
+
     function actualizarContadores(lista) {
       const total = lista.length;
       const cancelados = lista.filter(r => String(r.estado || '').toLowerCase().startsWith('cancelado')).length;
@@ -608,6 +812,35 @@
       document.getElementById('statTotal').textContent = total;
       document.getElementById('statActivos').textContent = activos;
       document.getElementById('statCancelados').textContent = cancelados;
+    }
+
+    function obtenerListaFiltrada() {
+      const q = document.getElementById('buscador').value.toLowerCase().trim();
+      let lista = historialCache.slice();
+
+      if (filtroActual === 'active') {
+        lista = lista.filter(r => !String(r.estado || '').toLowerCase().startsWith('cancelado'));
+      } else if (filtroActual === 'cancel') {
+        lista = lista.filter(r => String(r.estado || '').toLowerCase().startsWith('cancelado'));
+      }
+
+      if (q) {
+        lista = lista.filter(r =>
+          String(r.folio || '').toLowerCase().includes(q) ||
+          String(r.solicitante || '').toLowerCase().includes(q) ||
+          String(r.asunto || '').toLowerCase().includes(q) ||
+          String(r.destinatario || '').toLowerCase().includes(q) ||
+          String(r.estado || '').toLowerCase().includes(q)
+        );
+      }
+
+      if (ordenActual === 'folio') {
+        lista.sort((a, b) => extraerConsecutivo(a) - extraerConsecutivo(b));
+      } else if (ordenActual === 'old') {
+        lista.reverse();
+      }
+
+      return lista;
     }
 
     async function cargarHistorial() {
@@ -621,14 +854,17 @@
         document.getElementById('nextPreview').textContent = data.siguientePreview;
         historialCache = data.historial || [];
         actualizarContadores(historialCache);
-        renderTabla(historialCache);
+        renderTabla(obtenerListaFiltrada());
       } catch (err) {
         tbody.innerHTML = `<tr><td colspan="5" style="color:#b91c1c;">No se pudo conectar con la hoja: ${escapeHtml(err.message)}</td></tr>`;
       }
     }
 
     function renderTabla(lista) {
+      const box = document.getElementById('tableBox');
+      const scrollPrev = box ? box.scrollLeft : 0;
       const tbody = document.getElementById('tablaBody');
+
       if (!lista.length) {
         tbody.innerHTML = '<tr><td colspan="5">Sin registros que coincidan.</td></tr>';
         return;
@@ -642,17 +878,20 @@
 
         const btnCancelar = cancelado
           ? ''
-          : `<button type="button" class="btn btn-chip btn-cancel" onclick="cancelarFolio('${escapeJs(item.folio)}')">Cancelar</button>`;
+          : `<button type="button" class="btn btn-chip btn-cancel" onclick="abrirModalCancel('${escapeJs(item.folio)}')">Cancelar</button>`;
 
         return `
           <tr>
             <td>
               <span class="folio-code">${escapeHtml(item.folio)}</span>
-              <button type="button" class="btn btn-chip" onclick="copiarTexto('${escapeJs(item.folio)}')">Copiar</button>
+              <div class="cell-actions">
+                <button type="button" class="btn btn-chip" onclick="copiarTexto('${escapeJs(item.folio)}')">Copiar</button>
+                <button type="button" class="btn btn-chip" onclick="verDetalle('${escapeJs(item.folio)}')">Ver</button>
+              </div>
             </td>
             <td>
               <strong>${escapeHtml(item.solicitante)}</strong>
-              <span class="meta-sub">${escapeHtml(item.fecha)}</span>
+              <span class="meta-sub">${escapeHtml(formatearFecha(item.fecha))}</span>
             </td>
             <td>
               ${escapeHtml(item.asunto)}
@@ -663,7 +902,74 @@
           </tr>
         `;
       }).join('');
+
+      if (box && scrollPrev > 0) box.scrollLeft = scrollPrev;
     }
+
+    function verDetalle(folio) {
+      const item = historialCache.find(r => r.folio === folio);
+      if (!item) return;
+      const motivo = extraerMotivo(item);
+      const filas = [
+        ['Folio', escapeHtml(item.folio)],
+        ['Solicitante', escapeHtml(item.solicitante)],
+        ['Fecha', escapeHtml(formatearFecha(item.fecha))],
+        ['Asunto', escapeHtml(item.asunto)],
+        ['Destinatario', escapeHtml(item.destinatario || 'No especificado')],
+        ['Estado', escapeHtml(item.estado || 'Activo')]
+      ];
+      if (motivo) filas.push(['Motivo de cancelación', escapeHtml(motivo)]);
+
+      document.getElementById('detailBody').innerHTML = filas.map(([etiqueta, valor]) => `
+        <div class="detail-item">
+          <span class="detail-label">${etiqueta}</span>
+          <span>${valor}</span>
+        </div>
+      `).join('');
+      document.getElementById('detailModal').classList.add('show');
+    }
+
+    document.getElementById('btnCerrarDetail').addEventListener('click', () => {
+      document.getElementById('detailModal').classList.remove('show');
+    });
+
+    function abrirModalCancel(folio) {
+      if (cancelandoEnCurso) return;
+      folioPendienteCancel = folio;
+      document.getElementById('cancelFolioLabel').textContent = folio;
+      document.getElementById('motivoInput').value = '';
+      document.getElementById('btnConfirmarCancel').disabled = false;
+      document.getElementById('cancelModal').classList.add('show');
+      document.getElementById('motivoInput').focus();
+    }
+
+    function cerrarModalCancel() {
+      document.getElementById('cancelModal').classList.remove('show');
+      folioPendienteCancel = null;
+      document.getElementById('btnConfirmarCancel').disabled = false;
+    }
+
+    document.getElementById('btnCerrarCancel').addEventListener('click', cerrarModalCancel);
+
+    document.getElementById('btnConfirmarCancel').addEventListener('click', async () => {
+      if (cancelandoEnCurso || !folioPendienteCancel) return;
+      const folio = folioPendienteCancel;
+      const motivo = document.getElementById('motivoInput').value.trim() || 'Error de captura';
+      cancelandoEnCurso = true;
+      document.getElementById('btnConfirmarCancel').disabled = true;
+
+      try {
+        const res = await apiPost({ action: 'cancelar', folio, motivo });
+        if (!res.ok) throw new Error(res.error || 'Error al cancelar');
+        cerrarModalCancel();
+        await cargarHistorial();
+      } catch (err) {
+        alert('Error: ' + err.message);
+        document.getElementById('btnConfirmarCancel').disabled = false;
+      } finally {
+        cancelandoEnCurso = false;
+      }
+    });
 
     document.getElementById('folioForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -702,32 +1008,52 @@
       }
     });
 
-    async function cancelarFolio(folio) {
-      const motivo = prompt(`Motivo para cancelar el folio ${folio}:`);
-      if (motivo === null) return;
-      try {
-        const res = await apiPost({
-          action: 'cancelar',
-          folio,
-          motivo: motivo.trim() || 'Error de captura'
-        });
-        if (!res.ok) throw new Error(res.error || 'Error al cancelar');
-        await cargarHistorial();
-      } catch (err) {
-        alert('Error: ' + err.message);
-      }
-    }
+    document.getElementById('buscador').addEventListener('input', () => {
+      renderTabla(obtenerListaFiltrada());
+    });
 
-    document.getElementById('buscador').addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase().trim();
-      if (!q) return renderTabla(historialCache);
-      const filtrados = historialCache.filter(r =>
-        String(r.folio).toLowerCase().includes(q) ||
-        String(r.solicitante).toLowerCase().includes(q) ||
-        String(r.asunto).toLowerCase().includes(q) ||
-        String(r.destinatario).toLowerCase().includes(q)
-      );
-      renderTabla(filtrados);
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filtroActual = btn.dataset.filter;
+        renderTabla(obtenerListaFiltrada());
+      });
+    });
+
+    document.getElementById('ordenSelect').addEventListener('change', (e) => {
+      ordenActual = e.target.value;
+      renderTabla(obtenerListaFiltrada());
+    });
+
+    document.getElementById('btnExportar').addEventListener('click', () => {
+      const lista = obtenerListaFiltrada();
+      if (!lista.length) {
+        alert('No hay registros para exportar.');
+        return;
+      }
+      const encabezados = ['Folio', 'Solicitante', 'Fecha', 'Asunto', 'Destinatario', 'Estado'];
+      const filas = [encabezados].concat(lista.map(r => [
+        r.folio,
+        r.solicitante,
+        formatearFecha(r.fecha),
+        r.asunto,
+        r.destinatario || '',
+        r.estado
+      ]));
+      const csv = filas.map(fila =>
+        fila.map(celda => '"' + String(celda ?? '').replace(/"/g, '""') + '"').join(',')
+      ).join('
+');
+      const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `folios-cmpc-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
     });
 
     document.getElementById('btnRefrescar').addEventListener('click', cargarHistorial);
@@ -752,7 +1078,7 @@
     }
 
     function escapeJs(s) {
-      return String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      return String(s ?? '').replace(/\/g, '\\').replace(/'/g, "\'");
     }
 
     cargarHistorial();
