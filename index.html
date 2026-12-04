@@ -85,7 +85,6 @@
 
   .app-shell { width: 100%; max-width: 1160px; margin: 0 auto; }
 
-  /* ==================== HERO ==================== */
   .hero {
     width: 100%;
     background: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 100%);
@@ -170,7 +169,6 @@
   [data-theme="light"] .icon-moon { display: none; }
   [data-theme="dark"] .icon-sun { display: none; }
 
-  /* ==================== STATS ==================== */
   .stats-row {
     display: grid; grid-template-columns: repeat(2, 1fr);
     gap: 10px; margin-bottom: 14px; width: 100%;
@@ -208,7 +206,6 @@
   .stat-icon.danger { background: var(--danger-bg); color: var(--danger-ink); }
   .stat-icon svg { width: 19px; height: 19px; }
 
-  /* Donut */
   .donut-card { justify-content: center; gap: 14px; }
   @media (min-width: 700px) { .donut-card { justify-content: space-between; } }
   .donut {
@@ -232,7 +229,6 @@
     text-transform: uppercase; letter-spacing: .06em; font-weight: 700;
   }
 
-  /* ==================== MAIN GRID ==================== */
   .main-grid { display: grid; grid-template-columns: 1fr; gap: 14px; width: 100%; }
   @media (min-width: 900px) {
     .main-grid { grid-template-columns: 385px minmax(0,1fr); gap: 18px; align-items: start; }
@@ -255,7 +251,6 @@
   .panel-header h2 svg { width: 17px; height: 17px; color: var(--accent); }
   .panel-header-actions { display: flex; align-items: center; gap: 6px; }
 
-  /* ==================== FORM ==================== */
   .field-group { margin-bottom: 13px; position: relative; }
   label {
     display: block; font-size: .8rem; font-weight: 600;
@@ -387,7 +382,6 @@
   }
   .folio-card-alert .result-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
-  /* ==================== SEARCH + FILTERS ==================== */
   .search-bar { display: flex; gap: 8px; margin-bottom: 10px; width: 100%; }
   .search-input-wrap { position: relative; flex: 1; min-width: 0; }
   .search-input-wrap input { padding-left: 34px; padding-right: 32px; }
@@ -437,7 +431,6 @@
     cursor: pointer; font-family: inherit;
   }
 
-  /* ==================== TABLE ==================== */
   .table-box {
     width: 100%; overflow-x: auto;
     border: 1px solid var(--line); border-radius: 12px;
@@ -499,7 +492,6 @@
   .empty-state h3 { font-size: .95rem; color: var(--ink); margin-bottom: 4px; }
   .empty-state p { font-size: .82rem; }
 
-  /* Skeleton */
   .skeleton-row td { padding: 14px 12px; }
   .skel {
     height: 10px; border-radius: 6px;
@@ -512,7 +504,6 @@
     100% { background-position: -200% 0; }
   }
 
-  /* ==================== FOOTER ==================== */
   .footer-note {
     text-align: center; font-size: .76rem; color: var(--muted);
     margin-top: 18px; padding-bottom: 8px;
@@ -521,7 +512,6 @@
   }
   .footer-note .dot { opacity: .5; }
 
-  /* ==================== TOASTS ==================== */
   #toasts {
     position: fixed; bottom: 18px; right: 18px; z-index: 9999;
     display: flex; flex-direction: column; gap: 8px;
@@ -547,7 +537,6 @@
   .toast-error svg { color: var(--danger); }
   .toast-info svg { color: var(--info); }
 
-  /* ==================== MODAL ==================== */
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 9000;
     background: rgba(10,15,25,.6);
@@ -591,7 +580,6 @@
   }
   .modal-detail-row .dv { font-size: .9rem; color: var(--ink); word-break: break-word; }
 
-  /* Print */
   .print-area { display: none; }
   @media print {
     body { background: #fff; padding: 0; }
@@ -616,7 +604,6 @@
 <body>
 <div class="app-shell">
 
-  <!-- ============ HERO ============ -->
   <header class="hero">
     <div class="hero-top">
       <div class="brand-logos">
@@ -647,7 +634,6 @@
     </div>
   </header>
 
-  <!-- ============ STATS ============ -->
   <div class="stats-row">
     <div class="stat-card">
       <div class="stat-meta">
@@ -698,10 +684,8 @@
     </div>
   </div>
 
-  <!-- ============ MAIN ============ -->
   <div class="main-grid">
 
-    <!-- Nuevo folio -->
     <section class="panel">
       <div class="panel-header">
         <h2>
@@ -776,7 +760,6 @@
       </div>
     </section>
 
-    <!-- Historial -->
     <section class="panel">
       <div class="panel-header">
         <h2>
@@ -859,10 +842,8 @@
   </div>
 </div>
 
-<!-- TOASTS -->
 <div id="toasts" aria-live="polite" aria-atomic="false"></div>
 
-<!-- MODAL: Cancelar -->
 <div class="modal-backdrop" id="cancelModal" role="dialog" aria-modal="true" aria-labelledby="cancelTitle">
   <div class="modal">
     <h3 id="cancelTitle">
@@ -883,7 +864,6 @@
   </div>
 </div>
 
-<!-- MODAL: Detalle -->
 <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
   <div class="modal">
     <h3 id="detailTitle" style="color:var(--accent);">
@@ -902,15 +882,11 @@
   </div>
 </div>
 
-<!-- ÁREA DE IMPRESIÓN -->
 <div class="print-area" id="printArea"></div>
 
 <script>
   'use strict';
 
-  /* ============================================================
-     CONSTANTES Y ESTADO
-  ============================================================ */
   const API_URL = 'https://script.google.com/macros/s/AKfycbwZWGwpu812uvMJekeaa8CH42TxgQYOxSfzRR5RxLeqcgvsokjH_j7wMIvf3pv1maui/exec';
 
   const state = {
@@ -928,16 +904,13 @@
 
   const $ = (id) => document.getElementById(id);
 
-  /* ============================================================
-     UTILIDADES
-  ============================================================ */
   function escapeHtml(s) {
     return String(s ?? '').replace(/[&<>"']/g, m => ({
-      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      '&':'&','<':'<','>':'>','"':'"',"'":'''
     }[m]));
   }
   function escapeJs(s) {
-    return String(s ?? '').replace(/\/g,'\\').replace(/'/g,"\'");
+    return String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   }
 
   function extractFolioNumber(item) {
@@ -997,9 +970,6 @@
     return str;
   }
 
-  /* ============================================================
-     TEMA (claro / oscuro)
-  ============================================================ */
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     try { localStorage.setItem('folio-theme', theme); } catch (e) {}
@@ -1018,9 +988,6 @@
     applyTheme(cur === 'dark' ? 'light' : 'dark');
   });
 
-  /* ============================================================
-     API
-  ============================================================ */
   async function apiPost(payload) {
     const res = await fetch(API_URL, {
       method: 'POST',
@@ -1031,9 +998,6 @@
     return JSON.parse(text);
   }
 
-  /* ============================================================
-     RENDER: contadores / dona
-  ============================================================ */
   function actualizarContadores() {
     const total = state.historial.length;
     const cancelados = state.historial.filter(r =>
@@ -1062,9 +1026,6 @@
     $('donutLabel').textContent = `${activos} de ${total}`;
   }
 
-  /* ============================================================
-     FILTRO + ORDEN
-  ============================================================ */
   function getFilteredSorted() {
     let list = state.historial.slice();
 
@@ -1094,9 +1055,6 @@
     return list;
   }
 
-  /* ============================================================
-     RENDER: tabla (preservando scroll horizontal)
-  ============================================================ */
   function renderTabla() {
     const tableBox = $('tableBox');
     const prevScrollLeft = tableBox ? tableBox.scrollLeft : 0;
@@ -1178,9 +1136,6 @@
     }
   }
 
-  /* ============================================================
-     CARGA DEL HISTORIAL
-  ============================================================ */
   async function cargarHistorial(silent = false) {
     if (state.loading) return;
     state.loading = true;
@@ -1217,9 +1172,6 @@
     }
   }
 
-  /* ============================================================
-     ENVÍO DE FORMULARIO
-  ============================================================ */
   $('folioForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = $('btnGenerar');
@@ -1293,9 +1245,6 @@
     copiarTexto($('resultFolio').textContent);
   });
 
-  /* ============================================================
-     BÚSQUEDA / FILTROS / ORDEN
-  ============================================================ */
   $('buscador').addEventListener('input', (e) => {
     state.query = e.target.value;
     $('searchClear').classList.toggle('show', state.query.length > 0);
@@ -1328,9 +1277,6 @@
     toast('Actualizando…', 'info', 1500);
   });
 
-  /* ============================================================
-     EXPORTAR CSV
-  ============================================================ */
   $('btnExportar').addEventListener('click', () => {
     const list = getFilteredSorted();
     if (!list.length) { toast('No hay registros para exportar', 'error'); return; }
@@ -1341,9 +1287,8 @@
     });
     const csv = rows.map(row =>
       row.map(cell => `"${String(cell ?? '').replace(/"/g,'""')}"`).join(',')
-    ).join('
-');
-    const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+    ).join('\n');
+    const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -1355,9 +1300,6 @@
     toast(`Exportados ${list.length} folios`, 'success');
   });
 
-  /* ============================================================
-     COPIAR
-  ============================================================ */
   function copiarTexto(texto) {
     if (!texto) return;
     if (navigator.clipboard && window.isSecureContext) {
@@ -1384,9 +1326,6 @@
     }
   }
 
-  /* ============================================================
-     MODAL: CANCELAR (con bloqueo anti-doble clic)
-  ============================================================ */
   function abrirCancelar(folio) {
     if (state.canceling) return;
     state.folioToCancel = folio;
@@ -1432,9 +1371,6 @@
     }
   });
 
-  /* ============================================================
-     MODAL: DETALLE
-  ============================================================ */
   function abrirDetalle(folio) {
     const item = state.historial.find(r => r.folio === folio);
     if (!item) return;
@@ -1481,9 +1417,6 @@
     imprimirFolio(state.detailFolio);
   });
 
-  /* ============================================================
-     IMPRESIÓN
-  ============================================================ */
   function imprimirFolio(item) {
     const esc = escapeHtml;
     const motivo = extractCancelReason(item);
@@ -1501,9 +1434,6 @@
     window.print();
   }
 
-  /* ============================================================
-     ATAJOS GLOBALES
-  ============================================================ */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if ($('cancelModal').classList.contains('show') && !state.canceling) cerrarCancelar();
@@ -1511,16 +1441,10 @@
     }
   });
 
-  /* ============================================================
-     AUTO-REFRESCO cada 45s (silencioso)
-  ============================================================ */
   setInterval(() => {
     if (document.visibilityState === 'visible') cargarHistorial(true);
   }, 45000);
 
-  /* ============================================================
-     INICIALIZACIÓN
-  ============================================================ */
   initTheme();
   cargarHistorial();
 </script>
